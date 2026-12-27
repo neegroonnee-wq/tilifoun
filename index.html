@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar-Latn-MA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tilifoun</title>
+<meta name="description" content="L9iti tilifoun f taxi. Chkon moulah, w fin mcha?">
+<meta name="theme-color" content="#14202b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tilifoun">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0a0f14;color:#eef2f4;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#ph{position:relative;height:100dvh;max-width:430px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:#101820}
+@media(min-width:520px) and (min-height:640px){#ph{height:min(860px,94dvh);margin-top:3dvh;border-radius:40px;border:9px solid #1d2730}}
+#bar{flex:none;display:flex;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 20px 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+#bar .low{color:#ff8a7a}
+#v{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;display:flex;flex-direction:column}
+.wall{background:linear-gradient(170deg,#20465a,#14202b 55%,#3a2436)}
+.crack{position:absolute;right:0;top:0;width:150px;height:150px;opacity:.35;pointer-events:none;z-index:1}
+.top{flex:none;display:flex;align-items:center;gap:6px;padding:6px 14px 10px 6px;border-bottom:1px solid #26323c;position:sticky;top:0;background:#101820;z-index:2}
+.top h1{font-size:19px;line-height:1.25}
+.bk{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
+.bk svg{width:22px}
+/* lock */
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;padding:4vh 20px 18px;text-align:center}
+.clock{font-size:76px;font-weight:250;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.date{margin-top:6px;color:#c7d6dd}
+.nots{width:100%;display:grid;gap:8px;margin-top:22px;text-align:left}
+.not{background:#ffffff1f;border-radius:16px;padding:10px 14px;font-size:15px;width:100%;display:block}
+.not b{display:block;font-size:14px}
+.cta{margin-top:auto;width:100%;background:#eef2f4;color:#14202b;border-radius:16px;padding:15px;text-align:center;font-weight:700}
+@media(max-height:640px){.clock{font-size:46px}.lock{padding-top:10px}.nots{margin-top:12px}.lock .in{margin:12px 0!important}}
+.cta.ghost{background:#ffffff1a;color:#eef2f4;margin-top:10px}
+.dots{display:flex;gap:16px;margin:20px 0;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #eef2f4}
+.dots i.on{background:#eef2f4}
+.pad{display:grid;grid-template-columns:repeat(3,74px);gap:12px 20px;justify-content:center;margin:auto}
+.pad button{height:66px;border-radius:50%;background:#ffffff1c;font-size:27px;text-align:center}
+.pad button:active{background:#ffffff4a}
+.pad .t{background:none;font-size:15px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.tip{color:#ffd9a0;min-height:44px;font-size:15px;max-width:300px}
+/* home */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 6px;padding:26px 14px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;text-align:center;position:relative}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center}
+.ic svg{width:32px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bad{position:absolute;top:-6px;right:calc(50% - 38px);background:#ff5a4d;color:#fff;border-radius:12px;min-width:24px;height:24px;font-weight:700;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.wid{margin:auto 14px calc(18px + env(safe-area-inset-bottom));background:#0c141bb8;border-radius:20px;padding:14px 16px}
+.wid p{color:#c7d6dd;font-size:15px;margin-top:3px}
+/* menu */
+.menu{flex:1;padding:4px 16px 28px;background:#0c141b;display:grid;gap:9px;align-content:start}
+.menu h1{font-size:38px;line-height:1.1}.menu p{color:#b9c8d0;margin-bottom:8px}
+.ep{display:flex;gap:14px;align-items:center;background:#1a2731;border-radius:16px;padding:11px 14px;width:100%}
+.ep i{font-style:normal;font-size:24px;font-weight:300;width:32px;text-align:center;color:#ffd166}
+.ep span{flex:1;min-width:0}.ep small{display:block;color:#a3b3bd;font-size:14px}.ep em{font-style:normal;font-size:14px;color:#ffd166}.ep .ok{color:#6fd3a8}
+.ep:disabled{opacity:.5;cursor:default}
+/* lists */
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-bottom:1px solid #1e2932}
+.row>span:nth-child(2){flex:1;min-width:0}
+.row small{display:block;color:#a3b3bd;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row time{color:#a3b3bd;font-size:13px;white-space:nowrap}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;font-size:18px}
+.new{background:#ff5a4d;border-radius:12px;padding:1px 8px;font-size:13px;font-weight:700}
+.red{color:#ff9385}
+/* chat */
+.chat{flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;gap:5px}
+.day{align-self:center;color:#a3b3bd;font-size:13px;margin:10px 0 4px}
+.m{max-width:82%;padding:8px 12px;border-radius:16px;background:#22303b;align-self:flex-start;overflow-wrap:anywhere}
+.m.me{background:#1f6f63;align-self:flex-end}
+.m small{display:block;font-size:12px;color:#b9c8d0;text-align:right;margin-top:1px}
+.m b{display:block;font-size:13px;color:#8fc7ff}
+.m button{display:block;width:210px;border-radius:10px;overflow:hidden;margin:2px 0}
+.m svg,.ph svg{display:block;width:100%}
+.typ{color:#a3b3bd;font-size:14px;padding:4px 14px 8px}
+.opts{flex:none;position:sticky;bottom:0;background:#101820;border-top:1px solid #26323c;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:7px}
+.opts p{font-size:13px;color:#a3b3bd}
+.opts button{border:1.5px solid #3fa392;border-radius:14px;padding:10px 14px}
+.opts button:active{background:#1f6f63}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}
+.gal button{display:block}.gal svg{display:block;width:100%}
+.ph{flex:1;display:flex;flex-direction:column;justify-content:center;background:#000}
+.ph p{padding:12px 16px;color:#d4dde2}
+.note{padding:18px;white-space:pre-wrap;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.form{padding:18px;display:grid;gap:12px}
+.form input{background:#1b2630;border:1.5px solid #46586a;border-radius:12px;padding:13px;font-size:17px;width:100%}
+.form .cta,.box .cta{margin-top:0}
+.voc{padding:18px 16px;border-bottom:1px solid #1e2932}
+.voc .h{display:flex;gap:14px;align-items:center;width:100%}
+.play{width:50px;height:50px;border-radius:50%;background:#e0b14a;display:grid;place-items:center;flex:none}
+.play svg{width:22px;fill:#14202b}
+.voc small{display:block;color:#a3b3bd}
+.lines{margin-top:12px;display:grid;gap:7px;font-size:17px}
+.lines p{animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.box{padding:20px;display:grid;gap:12px}
+.box .hint{background:#2b2616;border-radius:14px;padding:14px;color:#ffe2a8}
+#ban{position:absolute;left:10px;right:10px;top:calc(100px + env(safe-area-inset-top));z-index:9;background:#eef2f4;color:#14202b;border-radius:18px;padding:12px 16px;box-shadow:0 8px 30px #000a;opacity:0;transition:opacity .25s;visibility:hidden}
+#ban.dn{top:auto;bottom:calc(18px + env(safe-area-inset-bottom))}
+#ban.on{opacity:1;visibility:visible}
+#ban b{display:block;font-size:14px}
+#ban span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.end{flex:1;background:#000;padding:8vh 24px 28px;display:flex;flex-direction:column;gap:15px;font-size:18px;line-height:1.5}
+.end h1{font-size:36px;line-height:1.1}
+.end p,.end div{animation:in .8s backwards}
+.end .s{color:#a3b3bd;font-size:15px}
+.end .x{border-left:3px solid #ff5a4d;padding-left:14px;color:#ffd0ca}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ph"><div id="bar"><span id="ck"></span><span id="bt"></span></div><main id="v"></main><button id="ban" data-do="ban" aria-live="polite"></button></div>
+<script>
+// Every photo is drawn here in code.
+const CAP = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0C-22-26 22-26 22 0z" fill="#d6322b"/><path d="M14-3h26c4 0 4 7 0 7H14z" fill="#a8231d"/><path d="M0-17l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z" fill="#fff"/></g>`;
+const MAN = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-42 110C-42 50-26 34 0 34S42 50 42 110z" fill="${o.shirt || "#3d6b8c"}"/><rect x="-9" y="18" width="18" height="22" fill="${o.skin2 || "#b67a52"}"/><ellipse rx="22" ry="26" fill="${o.skin || "#cd9168"}"/>${o.hair ? `<path d="${o.long ? "M-24 34C-32-10-20-32 0-32S32-10 24 34L16 30C22 6 18-8 0-10-18-8-22 6-16 30z" : "M-23-2C-26-34 26-34 23-2 16-14-16-14-23-2z"}" fill="${o.hair}"/>` : ""}${o.back ? "" : `<circle cx="-8" cy="0" r="2.500" fill="#1c1512"/><circle cx="8" cy="0" r="2.500" fill="#1c1512"/><path d="M-8 11q8 ${o.mood || 7} 16 0" stroke="#6b3524" stroke-width="2.500" fill="none" stroke-linecap="round"/>`}${o.beard ? `<path d="M-20 6C-16 34 16 34 20 6 12 16 -12 16 -20 6z" fill="${o.beard}" opacity=".85"/><path d="M-7 13q7 5 14 0" stroke="#f0d6c4" stroke-width="2" fill="none"/>` : ""}${o.cap ? CAP(0, -11, 1.08) : ""}</g>`;
+const SCENES = {
+  shop: `<rect width="320" height="240" fill="#e2c79f"/><rect y="196" width="320" height="44" fill="#8d8377"/><rect x="36" y="40" width="248" height="38" fill="#15606b"/><text x="160" y="65" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">TILIFOUNAT LMFEDDEL</text><rect x="48" y="86" width="140" height="92" fill="#bfe0e3"/><g fill="#26343c"><rect x="60" y="112" width="18" height="34" rx="3"/><rect x="86" y="112" width="18" height="34" rx="3"/><rect x="112" y="112" width="18" height="34" rx="3"/><rect x="138" y="112" width="18" height="34" rx="3"/></g><rect x="52" y="150" width="132" height="5" fill="#7b5a3a"/><rect x="204" y="86" width="66" height="110" fill="#6d4327"/><rect x="212" y="94" width="50" height="50" fill="#a9d0d3"/><circle cx="258" cy="154" r="4" fill="#e6c15a"/><path d="M36 78h248l10 14H26z" fill="#d94f3d"/>`,
+  hamza: `<rect width="320" height="240" fill="#7fb7c9"/><rect y="150" width="320" height="90" fill="#5b9156"/><circle cx="270" cy="44" r="22" fill="#ffe39a"/>${MAN(160, 118, 1.35, {shirt: "#f0b429", cap: 1, beard: "#2b1c15"})}`,
+  couple: `<rect width="320" height="240" fill="#f3a05f"/><circle cx="230" cy="112" r="34" fill="#ffe0a3"/><rect y="120" width="320" height="60" fill="#386d86"/><path d="M190 134h80M200 148h60M212 162h36" stroke="#ffd79a" stroke-width="4"/><rect y="180" width="320" height="60" fill="#c8a679"/>${MAN(112, 130, 1.1, {hair: "#241812", shirt: "#e8e8e8"})}${MAN(188, 138, 1.02, {hair: "#3a1f16", long: 1, shirt: "#8b3f66"})}`,
+  cat: `<rect width="320" height="240" fill="#8c6a9b"/><rect y="150" width="320" height="90" fill="#c8504a"/><path d="M0 166h320M0 206h320" stroke="#e0b14a" stroke-width="5"/><ellipse cx="160" cy="176" rx="84" ry="48" fill="#e2a04f"/><path d="M236 180c50-6 44-60 26-70" stroke="#e2a04f" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M118 90l-8-40 34 18h32l34-18-8 40z" fill="#e2a04f"/><ellipse cx="160" cy="104" rx="50" ry="42" fill="#e2a04f"/><path d="M140 70v14M160 66v16M180 70v14" stroke="#b06f28" stroke-width="6" stroke-linecap="round"/><path d="M132 100h20M168 100h20" stroke="#22301c" stroke-width="5" stroke-linecap="round"/><path d="M160 112l-6-6h12zM160 112q-8 12-16 4M160 112q8 12 16 4" stroke="#5a2c1b" stroke-width="3" fill="#c4557b"/><path d="M118 112l-30-6M118 120l-30 4M202 112l30-6M202 120l30 4" stroke="#fff" stroke-width="2"/><path d="M134 56l6-24 12 14 8-18 8 18 12-14 6 24z" fill="#ffd75e"/>`,
+  cafe: `<rect width="320" height="240" fill="#4a3329"/><rect x="92" y="16" width="136" height="76" rx="4" fill="#0e1512"/><rect x="98" y="22" width="124" height="64" fill="#3f9b52"/><path d="M160 22v64" stroke="#fff" stroke-width="2"/><circle cx="160" cy="54" r="14" stroke="#fff" stroke-width="2" fill="none"/><text x="160" y="110" text-anchor="middle" fill="#ffd75e" font-size="15" font-weight="800" font-family="sans-serif">GOOOAL</text>${MAN(66, 158, .95, {hair: "#1d1410", shirt: "#3b7f5c", mood: 14})}${MAN(256, 160, .95, {hair: "#5a4030", shirt: "#7d4a8c", mood: 14})}${MAN(160, 152, 1.15, {hair: "#2b1c15", beard: "#2b1c15", shirt: "#f0b429", mood: 14})}<path d="M118 200L96 128M204 200l24-70" stroke="#cd9168" stroke-width="13" stroke-linecap="round"/>`,
+  moto: `<rect width="320" height="240" fill="#a9b7bf"/><rect y="170" width="320" height="70" fill="#6b6f73"/><g fill="none" stroke="#15191c" stroke-width="11"><circle cx="92" cy="176" r="34"/><circle cx="232" cy="176" r="34"/></g><circle cx="92" cy="176" r="8" fill="#c9d2d6"/><circle cx="232" cy="176" r="8" fill="#c9d2d6"/><path d="M92 176l44-50h56l40 50M136 126l18 50h42l-4-50" stroke="#2b3136" stroke-width="8" fill="none"/><path d="M130 124c10-26 56-28 70-4l-10 20h-46z" fill="#1c9c7d"/><path d="M96 116h50l-6 14H92z" fill="#22272b"/><path d="M200 120l12-34h20" stroke="#2b3136" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="222" cy="104" r="10" fill="#ffe9a8"/><g transform="translate(262 62) rotate(12)"><path d="M-22-14h44v28h-44z" fill="#ffd75e"/><text y="6" text-anchor="middle" font-size="12" font-weight="800" fill="#7a2c12" font-family="sans-serif">JDIDA</text></g>`,
+  cam: `<rect width="320" height="240" fill="#26322f"/><rect y="186" width="320" height="54" fill="#1a2321"/><rect x="30" y="34" width="150" height="26" fill="#1d4a50"/><text x="105" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#89a9a6" font-family="sans-serif">TILIFOUNAT LMFEDDEL</text><rect x="40" y="70" width="84" height="80" fill="#33433f"/><rect x="134" y="70" width="46" height="116" fill="#0d1312"/><ellipse cx="226" cy="222" rx="42" ry="7" fill="#0d1312"/><path d="M206 176l-8 44M238 176l12 44" stroke="#151b20" stroke-width="17" stroke-linecap="round"/><path d="M190 186c-6-60 10-78 34-78s40 18 34 78z" fill="#2c3440"/><path d="M190 122c-16 4-18 44-6 54l14-6z" fill="#4e5a48"/><ellipse cx="226" cy="90" rx="18" ry="21" fill="#4a3a30"/>${CAP(226, 81, .9)}<g stroke="#9ab3ad" opacity=".13" stroke-width="2"><path d="M0 20h320M0 50h320M0 80h320M0 110h320M0 140h320M0 170h320M0 200h320"/></g><text x="10" y="20" font-size="13" fill="#c9f2d9" font-family="monospace">CAM 2  PHARMACIE</text><text x="310" y="232" text-anchor="end" font-size="13" fill="#c9f2d9" font-family="monospace">10-03  23:41</text>`
+};
+const PIC = id => `<svg viewBox="0 0 320 240" aria-hidden="true">${SCENES[id]}</svg>`;
+
+/* parts for the other episodes */
+const BG = (a, b, h = 165) => `<rect width="320" height="240" fill="${a}"/><rect y="${h}" width="320" height="${240 - h}" fill="${b}"/>`;
+const R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const TX = (x, y, t, s = 14, f = "#fff", a = "middle", w = 700) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${f}"${y > 229 ? ' stroke="#0009" stroke-width="3" paint-order="stroke"' : ""} font-family="sans-serif">${t}</text>`;
+const SIGN = (x, y, w, t, f = "#15606b", s = 16) => R(x, y, w, s * 1.9, f, 4) + TX(x + w / 2, y + s * 1.3, t, s);
+const PAPER = (title, lines, more = "") => BG("#6b4a35", "#6b4a35") + `<g transform="rotate(-2 160 120)">${R(48, 14, 224, 214, "#f4efe2", 3)}${TX(160, 40, title, 16, "#2a2a2a")}<path d="M64 50h192" stroke="#999"/>${lines.map((l, i) => TX(66, 74 + i * 24, l, 14, "#33302a", "start", 500)).join("")}${more}</g>`;
+const CLOCK = (x, y, r, h, m, crack) => { const p = (a, l) => `${x + Math.sin(a) * l} ${y - Math.cos(a) * l}`, A = Math.PI / 6; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f7f3e6" stroke="#5a3b22" stroke-width="${r / 6}"/>${[0, 3, 6, 9].map(k => `<path d="M${p(k * A, r * .72)}L${p(k * A, r * .86)}" stroke="#222" stroke-width="2"/>`).join("")}<path d="M${x} ${y}L${p((h + m / 60) * A, r * .48)}" stroke="#222" stroke-width="4" stroke-linecap="round"/><path d="M${x} ${y}L${p(m * A / 5, r * .72)}" stroke="#222" stroke-width="3" stroke-linecap="round"/>${crack ? `<path d="M${x - r} ${y + r * .3}l${r * .6} ${r * .1} ${r * .2} ${r * .3} ${r * .5}-${r * .1}" stroke="#8a8a8a" stroke-width="2" fill="none"/>` : ""}`; };
+const CAMO = (l, t) => `<rect width="320" height="240" fill="#0b1f1c" opacity=".38"/><g stroke="#9ab3ad" opacity=".13" stroke-width="2"><path d="M0 20h320M0 50h320M0 80h320M0 110h320M0 140h320M0 170h320M0 200h320"/></g><text x="10" y="20" font-size="13" fill="#c9f2d9" font-family="monospace">${l}</text><text x="310" y="232" text-anchor="end" font-size="13" fill="#c9f2d9" font-family="monospace">${t}</text>`;
+const CAR = (x, y, f, t) => `<g transform="translate(${x} ${y})"><path d="M-100 40V8l26-6 24-34h74l30 34 40 8v30z" fill="${f}"/><path d="M-62 2l18-26h26V2zM-8 2v-26h28l22 26z" fill="#bfe0e8"/><circle cx="-58" cy="40" r="18" fill="#1b1b1b"/><circle cx="54" cy="40" r="18" fill="#1b1b1b"/><circle cx="-58" cy="40" r="7" fill="#bbb"/><circle cx="54" cy="40" r="7" fill="#bbb"/>${R(-26, -44, 44, 13, "#fff", 3)}${TX(-4, -34, "TAXI", 10, "#222")}${TX(-4, 24, t, 18, "#fff")}</g>`;
+
+const EPS = [];
+{
+// EPISODE 1. How an episode file works: see episodes/README.txt
+// Message = [who, text, time]. who: 0 = them, 1 = the phone's owner, "d" = day line. "img:x" shows picture x. In the group, them = a name.
+
+const PEOPLE = {
+  mama:   {n: "Mama", c: "#c2557a"},
+  hamza:  {n: "Hamza", c: "#d9822b"},
+  salma:  {n: "Salma", c: "#7a5cc9"},
+  boss:   {n: "Si Lmfeddel (l khdma)", c: "#4d6b8a"},
+  ilyas:  {n: "Ilyas wld Si Lmfeddel", c: "#2f8f6b"},
+  group:  {n: "Derb FC", c: "#3a7bd5"},
+  anas:   {n: "Ra9m ma m3rofch", n2: "Anas (ra9m jdid)", c: "#555"}
+};
+
+const CHATS = {
+  mama: [
+    ["d", "L jem3a 13 mars"],
+    [0, "Anas a wldi, Hamza gal liya belli nta f Tanja 3la 9bel l khdma. 3lach ma golti liya walo?", "10:12"],
+    [0, "Batata baqi ma kla walo mn nhar li mchiti. Ghir l 7out li 9bel. Kaygoul rasso malik d dar had l 9ett.", "13:40"],
+    [0, "Jawebni a wldi, wakha ghir b kelma", "22:05"],
+    ["d", "Lyoum, 14 mars"],
+    [0, "3id milad sa3id a wldi! 27 3am lyoum, tbarkellah. Sayebt lik l gâteau w ma jiti.", "09:00"]
+  ],
+  hamza: [
+    ["d", "L 7ed 8 mars"],
+    [1, "Fin l casquette l 7emra dyalek? Bghitha l tswira", "17:02"],
+    [0, "Sleftha l Ilyas lbare7. Dak khouna ila khda chi 7aja ma kayreddhach", "17:05"],
+    [1, "Hhhh sa3a rah mchat", "17:05"],
+    ["d", "L arb3 11 mars"],
+    [1, "Hamza. Si Lmfeddel kaygoul belli ana li khdit l flous. 40 000 DH.", "09:31"],
+    [0, "CHNO?? Nta li kat7seb l caisse mertayn bach ma tghlet f derhem?", "09:32"],
+    [1, "Ma bqa 7ta wa7d taye9 fiya. Khassni nghber chi yamat w nfekker.", "09:40"],
+    ["d", "L khmis 12 mars"],
+    [0, "Safi, kolchi mgad. Mama dyalek ghadi ngoul liha rak f Tanja.", "19:15"],
+    [1, "Ma tgoul l 7ta wa7d fin ana. 7ta wa7d.", "19:16"],
+    [0, "Wa3d.", "19:16"]
+  ],
+  salma: [
+    ["d", "Tlat 10 mars"],
+    [0, "Wach ghadi nchoufek lyoum?", "18:20"],
+    [1, "Nsedd l7anout m3a 21:00 w nji. Ntferrjo f l match 3ndkom?", "18:24"],
+    [0, "Wakha. Baba ghadi yghewwet bezzaf, rak 3aref", "18:25"],
+    ["d", "L arb3 11 mars"],
+    [0, "Golt lihom belli knti m3ana f dar 7ta l nos lil! Si Lmfeddel gal liya 'nti khtibto, tab3an ghadi tgouli hakka'", "12:10"],
+    [1, "Ana 3aref. Chokran a Salma.", "12:15"],
+    ["d", "L jem3a 13 mars"],
+    [0, "Anas, ila bghiti tghber, goul liya. Machi tkhellini nhder m3a l 7it.", "23:48"],
+    ["d", "Lyoum, 14 mars"],
+    [0, "3id milad sa3id. Rani m9el9a 3lik, w m3essba 3lik. B jouj.", "00:01"]
+  ],
+  boss: [
+    ["d", "L arb3 11 mars"],
+    [0, "Anas, aji l l7anout daba.", "08:45"],
+    [0, "40 000 DH ghabro mn l caisse. L bab ma mkessrch, l 9fel ma mkessrch. S sarout 3ndi ana w 3ndek nta. Bo7dna.", "08:47"],
+    [1, "Si Lmfeddel, wellah ma ana. Seddit m3a 21:00 w khellit kolchi f blasto.", "08:50"],
+    [0, "Ana s sarout dyali dima m3elle9 f dar. Ya3ni nta.", "08:52"],
+    ["d", "L jem3a 13 mars"],
+    [0, "3ndek 7ta l tnin. Mn be3d ghadi nmchi 3nd l boulis.", "11:00"]
+  ],
+  ilyas: [
+    ["d", "L khmis 12 mars"],
+    [0, "Khouya Anas, sme7 liya 3la dakchi li gal l walid", "15:20"],
+    [0, "Ana 3aref belli machi nta", "15:21"],
+    [1, "Kifach 3aref?", "15:22"],
+    [0, "Ghir hakka. I7sas.", "15:37"],
+    [0, "Nsa l mawdou3 a khouya, daba l walid ybred", "15:38"]
+  ],
+  group: [
+    ["d", "Tlat 10 mars"],
+    ["Hamza", "Ana f l 9ahwa, chaddin lblasa. Ajiw!", "21:30"],
+    ["Ilyas", "Ma n9derch, 3ndi exam ghda. Rani f bit dyali kan7fed", "22:50"],
+    ["Mourad", "Ilyas kay7fed?? Had l match tarikhi b jouj hhhh", "22:51"],
+    ["Mourad", "Prolongations! 9elbi ghadi yw9ef", "23:18"],
+    ["Hamza", "GOOOOOOOOOAL!!! F lkher d9i9a!!!", "23:41"],
+    ["Mourad", "Derb kaml kayghewwet, 7ta 3ssas nad kaychte7", "23:42"],
+    ["Hamza", "img:cafe", "23:43"],
+    ["d", "L arb3 11 mars"],
+    ["Ilyas", "Chofo chno chrit lyoum", "18:20"],
+    ["Ilyas", "img:moto", "18:20"],
+    ["Mourad", "Mnin lik a sat? L3am li fat ma kan 3ndek 7ta 7e9 l bus", "18:22"],
+    ["Ilyas", "Jem3t. Chi nass kayjem3o.", "18:31"]
+  ]
+};
+
+const PHOTOS = [
+  ["shop", "L7anout", "L had 1 mars, 11:20"],
+  ["hamza", "Hamza b l casquette li ma kay7eyyedhach", "Sebt 28 février, 16:05"],
+  ["couple", "Ana w Salma, l corniche", "Sebt 7 mars, 18:44"],
+  ["cat", "Batata, moul d dar", "L 7ed 8 mars, 14:00"],
+  ["cafe", "Mn Derb FC", "Tlat 10 mars, 23:43"],
+  ["moto", "Mn Derb FC", "L arb3 11 mars, 18:20"]
+];
+
+const CALLS = [
+  ["Mama", "Ma jawbtich (6)", "Lyoum, 09:02"],
+  ["Salma", "Ma jawbtich (3)", "Lyoum, 00:03"],
+  ["Si Lmfeddel (l khdma)", "Ma jawbtich", "L jem3a, 11:04"],
+  ["Hamza", "14 d9i9a", "L khmis, 19:01"],
+  ["Pharmacie li m9ablana", "3 d9aye9", "L khmis, 17:30"],
+  ["Jedda (Azemmour)", "2 d9aye9", "L khmis, 16:48"],
+  ["Hassan l 3ssas", "5 d9aye9", "L khmis, 12:10"]
+];
+
+const NOTES = [
+  {id: "biz", t: "Afkar dyal business", d: "2 mars", b: "1. N7ell l7anout dyali bo7di\n2. Coques dyal tilifoun b tsawer dyal Batata\n3. Batata kaybi3 l coques\n4. Batata moul chi, ana khddam 3ndo"},
+  {id: "list", t: "Ma tnsach", d: "9 mars", b: "- L 7out l Batata\n- Kado l Salma (MACHI coque)\n- Goul l Mama 3la l khotba 9bel ma tgoulha liha jarti"},
+  {id: "lock", t: "Dakchi li w9e3", d: "12 mars", lock: "L password: smiyat malik d dar", b: "Tlat f lil, chi wa7d dkhel l l7anout b s sarout w khda 40 000 DH.\n\nAna kont 3nd Salma. Walakin 7ta wa7d ma bgha ytiye9.\n\nL camera dyal l7anout khasra mn janvier. Walakin l pharmacie li m9ablana 3ndha camera, w moulatha sifttat liya tswira dyal chi wa7d kaykhrej.\n\n7attitha f l Coffre.\n\nL code dyal l Coffre: s sa3a li khrej fiha chefar, 4 d ar9am. Hassan l 3ssas chafo. Sme3 t tasjil dyalo mezyan."}
+];
+
+const VOICES = [
+  {id: "guard", t: "Hassan l 3ssas", d: "L khmis 12 mars, 12:16", lines: ["Aywa a Anas a wldi...", "Tlat f lil kont 9ddam l pharmacie, 3andi radio sghir.", "Chft wa7d khrej mn l7anout dyalkom, sedd l bab b s sarout, 3adi.", "Sa3a? Ma 3ndich magana a wldi.", "Walakin 3ref: f dik d d9i9a b debt, derb kaml ghewwet 3la l goal lekher.", "Ana nett chte7t, w melli dert, ma bqa 7ta wa7d."]},
+  {id: "song", t: "Ana kanghenni f douche", d: "5 mars, 08:02", lines: ["La la laaaa...", "(chi 7aja ta7et)", "Batata! Khrej mn hna!"]}
+];
+
+const secret = {id: "secret", t: "L li l9a had tilifoun", d: "Lyoum, 14 mars, 18:30", lines: ["Slam. Ana Anas.", "Tilifoun ma tlefch. Khellito f taxi b l 3ani.", "Kol wa7d f had l 9issa kay7ebbni wla kaykrehni. 7ta wa7d ma ghadi ychouf mezyan.", "Kont khassni chi wa7d ma kay3refna walo. Ya3ni nta.", "Chouf t tswira. 9ra l messages. W mn be3d ghadi nsift lik message.", "Goul liya chkon."]};
+
+// Live messages. opts: [my reply, their answers, flag, next step]
+const EVENTS = {
+  mama1: {when: ["chats2"], th: "mama", say: ["Anas?? Kanchouf 'en ligne'. Nta hna a wldi?"], opts: [
+    ["Slam a lalla. Ana machi Anas, l9it tilifoun dyalo f taxi.", ["Ya latif! W fin wldi??", "Allah yrdi 3lik, ila 3refti chi 7aja goulha liya. Ana hna sahra."], "honest"],
+    ["Ana bikhir a mama, ghir l khdma.", ["L7amdollah...", "Walakin Anas kaygoul liya 'Mimti', machi 'mama'. Chkon nta?"], "liar"],
+    ["(Ma tjawebch)", ["Safi, bqa 3la khatrek. L gâteau f tellaja."], "silent"]]},
+  hamza1: {when: ["note", "c:hamza"], th: "hamza", say: ["Chkon ma knti, ana 3aref belli chi wa7d kay9ra daba.", "Anas bikhir. Ghir ma tgoul l 7ta wa7d belli ana 3aref."], opts: [
+    ["Nta li khditi l flous?", ["Ana?? Kont f l 9ahwa m3a derb kaml! Chouf t tswira f l group."], "ask"],
+    ["Fin howa?", ["F blasa fiha l 7out w jedda dyalo. Hadchi li ghadi tsme3 mnni."], "where"]]},
+  boss1: {when: ["note", "v:guard"], th: "boss", say: ["Chi wa7d 7ell had tilifoun. Jibo liya l l7anout daba.", "2 000 DH cash, w bla ma nsewwel."], opts: [
+    ["Wakha, ghadi njibo.", ["Mezyan. W ma t9ra walo."], "sold"],
+    ["La. 3lach bghitih?", ["7it fih dalil belli Anas chefar!", "Wla... ma 3reftch. Ma bqit 3aref walo."], "refused"]]},
+  a1: {when: ["vault", "v:secret", "p:cam"], th: "anas", say: ["Slam. Ana Anas.", "Chefti t tswira?"], next: "a2"},
+  a2: {th: "anas", say: ["Goul liya daba: chkon li khda l flous?"], opts: [
+    ["Hamza", ["Hamza? L casquette dyalo, sa7.", "Walakin m3a 23:43 kan f l 9ahwa, w l casquette ma kantch f rasso. Rje3 chouf."], "w1", "again"],
+    ["Ilyas, wld Si Lmfeddel", ["..."], null, "a3"],
+    ["Salma", ["Salma kant m3aya, w darhom kamlin. La."], "w2", "again"],
+    ["Si Lmfeddel", ["Yesre9 rasso? Ma 3ndo 3lach.", "Walakin s sarout dyalo m3elle9 f dar. Fekker chkon sakn m3ah."], "w3", "again"]]},
+  a3: {th: "anas", say: ["W chno d dalil?"], opts: [
+    ["Gal 'Ana 3aref belli machi nta'", ["Hadi ghir hdra. Si Lmfeddel ghadi yd7ek 3liya. Khassni chi 7aja tban f t tswira."], "w4", "again"],
+    ["L casquette l 7emra: Hamza slefha lih", ["B debt. W s sarout m3elle9 f darhom.", "W gal belli kay7fed f bito, w ghda lih chra moto.", "Kont 7ass biha. Walakin bghit chi wa7d akhor ygoulha."], null, "a4"],
+    ["Chra moto jdida", ["Y9der ygoul jem3 l flous. Chouf t tswira dyal l Coffre: chno labes f rasso?"], "w5", "again"]]},
+  a4: {th: "anas", say: ["Daba nta li 3ndek d dalil. Batterie ghadi tsali.", "Chno ndiro?"], opts: [
+    ["Nsifto kolchi l Si Lmfeddel", ["Bah... Wakha. Sift."], null, "end:boss"],
+    ["Nsifto kolchi l l boulis", ["Safi. Li dar chi 7aja, y7aseb 3liha."], null, "end:police"],
+    ["Nhedro m3a Ilyas howa lowel", ["3tih forsa? ...", "Wakha. 24 sa3a."], null, "end:ilyas"],
+    ["Ntfiw tilifoun w nskto", ["...", "Fhemtek. Chokran 3la kol 7al."], null, "end:quiet"]]}
+};
+
+const ENDINGS = {
+  boss: ["Si Lmfeddel", ["Si Lmfeddel chaf t tswira. Bqa sakt 3 d d9aye9, w mn be3d ghla9 l7anout f nos nhar. Awwel merra f 19 3am.", "Dak lil 3ayyet l Anas. Ma 3refch kifach ygoul 'sme7 liya', w galha b l bka.", "Anas sam7o. Walakin ma rje3ch. 7ell l7anout dyalo m3a Hamza. Smitha: Tilifounat Batata."]],
+  police: ["L boulis", ["Ilyas ba3 l moto f nhar wa7d. Nos l flous rj3o, w nos l akhor mcha f l moto.", "Anas khrej bri2, b wra9 rasmiya. Si Lmfeddel ma bqa kayhder m3a 7ta wa7d f derb.", "Kolchi 3ref l 7a9i9a. W 7ta wa7d ma bqa kaymchi l l 9ahwa kif kan."]],
+  ilyas: ["24 sa3a", ["F l 23 sa3a, Ilyas de99 3la bab bba w galha b fommo.", "Ba3 l moto. Kaykhdem daba f l7anout bach yrje3 l ba9i, w Anas howa li kay7seb l caisse 3lih.", "Mertayn. Bach ma yghlet f derhem."]],
+  quiet: ["Sokat", ["Anas mcha l Tanja b sa7 had l merra. L kedba dyal Hamza welat 7a9i9a.", "F derb, nass baqin kaygoulo belli howa li chfer.", "3am mn be3d, l caisse khwat 3awed. W had l merra, s sarout kan ghir 3nd Si Lmfeddel."]]
+};
+const ENDLINE = {
+  honest: "Mama dyal Anas sifttat lik message: 'Chokran 7it ma kdebtich 3liya.'",
+  liar: "Mama dyal Anas baqa katsewwel chkon li kan kaygoul liha 'mama'.",
+  silent: "L gâteau baqi f tellaja. Batata kla mnno chwiya.",
+  sold: "Si Lmfeddel baqi kaytsennak b 2 000 DH."
+};
+const teaser = ["Ilyas ma kanch bo7do.", "Chkon li 3tah l fikra?"];
+EPS.push({title: "L7anout", owner: "Anas", day: "Sebt 14 mars", intro: "Tle3ti l taxi. L9iti had tilifoun te7t l korsi. Chkon moulah?", wid: "Ghber hadi 2 yam. 9leb f tilifoun w 3ref chno w9e3.",
+  nots: [["Mama", "3id milad sa3id a wldi! 27 3am lyoum, tbarkellah. Sayebt lik l g\u00e2teau w ma jiti."], ["Salma", "3id milad sa3id. Rani m9el9a 3lik..."]],
+  pin: "1403", pinTip: "Hint dyal moulah: nhar li tzadit, nhar w ch-har. Chouf chno siftat Mama.", unread: ["mama", "salma"], pass: ["batata"], passTip: "Ghalat. Chkon kaygoul rasso malik d dar?",
+  vault: {code: "2341", tip: "Ghalat. S sa3a li khrej fiha chefar.", img: "cam", cap: "Tswira mn camera dyal l pharmacie", day: "Tlat 10 mars, 23:41", voice: secret},
+  people: PEOPLE, chats: CHATS, photos: PHOTOS, calls: CALLS, notes: NOTES, voices: VOICES, events: EVENTS, endings: ENDINGS, lines: ENDLINE, teaser,
+  h: {note: "F Notes kayna wa7da msdouda. Password howa smiyat chi 7ayawan. Mama kathder 3lih f l messages.", vault: "Sme3 Hassan l 3ssas f Tasjilat: 'derb kaml ghewwet 3la l goal'. Mn be3d chouf f l group Derb FC m3a chmen sa3a tsejjel l goal lekher.", who: "L casquette dyal Hamza. Walakin Hamza kan f l 9ahwa. 9ra Hamza nhar l 7ed: l chkon slefha?", why: "Chouf chno labes chefar f rasso. W 9ra chno gal Hamza nhar l 7ed 8 mars."}});
+}
+
+// chain(): the last talk of an episode. who/why = [reply, [answers], right?]. fin = [reply, [answer], ending]
+const chain = c => { const o = l => l.map(x => x[2] ? [x[0], x[1], null, x[2]] : [x[0], x[1], null, "again"]);
+  return {
+    a1: {when: ["vault", "v:secret", "p:" + c.img], th: "x", say: c.hi, next: "a2"},
+    a2: {th: "x", say: [c.q1], opts: o(c.who.map(x => [x[0], x[1], x[2] && "a3"]))},
+    a3: {th: "x", say: [c.q2], opts: o(c.why.map(x => [x[0], x[1], x[2] && "a4"]))},
+    a4: {th: "x", say: c.q3, opts: c.fin.map(x => [x[0], x[1], null, "end:" + x[2]])}
+  }; };
+const X = n => ({n: "Ra9m ma m3rofch", n2: n + " (ra9m jdid)", c: "#555"});
+
+// EPISODE 2: L 3rosa
+Object.assign(SCENES, {
+  e2fam: BG("#e9c7b5", "#a34a55") + MAN(70, 130, 1, {hair: "#2a1a14", shirt: "#345c8a"}) + MAN(160, 126, 1.05, {hair: "#3a1f16", long: 1, shirt: "#d9a441"}) + MAN(250, 132, .98, {hair: "#1d1410", shirt: "#4a7c59", beard: "#1d1410"}) + TX(70, 232, "Reda", 13) + TX(160, 232, "Ana", 13) + TX(250, 232, "Yassir", 13),
+  e2recu: PAPER("BIJOUTERIE NOUR", ["Reçu N° 0758", "3 dbalej, 1 semta, 1 khatem", "Dhab 18 carats", "Tmen: 62 000 DH", "Date: 02-03", "Chokran 3la tiqa"]),
+  e2cake: BG("#f3dfe6", "#c98aa0") + R(90, 130, 140, 50, "#fff", 6) + R(110, 92, 100, 40, "#ffe9f0", 6) + R(130, 60, 60, 34, "#fff", 6) + `<circle cx="150" cy="50" r="9" fill="#2a1a14"/><circle cx="170" cy="50" r="9" fill="#b67a52"/><path d="M90 150h140M110 112h100" stroke="#d6322b" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`,
+  e2cam: BG("#4b5a63", "#2c363c") + SIGN(20, 30, 150, "CHRA W BI3 DHAB", "#8a6a1c", 14) + R(16, 150, 150, 60, "#6d4327") + R(24, 158, 60, 30, "#e6c15a", 3) + MAN(224, 120, 1.25, {hair: "#2a1a14", shirt: "#345c8a", back: 1}) + `<path d="M186 190l-34-30" stroke="#cd9168" stroke-width="16" stroke-linecap="round"/><path d="M166 172l-18-16" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M158 172l8-14M150 164l8-14" stroke="#c9c9c9" stroke-width="2"/>` + CAMO("CAM 1  BIJOUTIER", "21-03  17:20")
+});
+EPS.push({
+  title: "L 3rosa", owner: "Nadia", day: "Sebt 28 mars", bat: 26, intro: "Sebt akhor, nefs taxi. Tilifoun khor te7t l korsi. Had l merra, dyal wa7da l 3ers dyalha ghda.", wid: "L 3rosa ghebrat, w dhab ghber m3aha. Wach hiya li dattou?",
+  nots: [["Negafa Lalla Batoul", "A bnti, ghda 29 mars, n nhar l kbir! Ma tnsay l henna."], ["Mama", "Nadia fin nti?? D dar kamla kat9leb 3lik!"]],
+  pin: "2903", pinTip: "N nhar l kbir dyali: nhar w ch-har.", unread: ["mama", "yassir"], pass: ["sokkar", "sokar"], passTip: "Ghalat. Yassir kay3ayyet liha b chi smiya 7lowa.",
+  people: {mama: {n: "Mama", c: "#c2557a"}, yassir: {n: "Yassir", c: "#4a7c59"}, reda: {n: "Reda khouya", c: "#345c8a"}, zhor: {n: "Khalti Zhor", c: "#a3632b"}, sofia: {n: "Sofia", c: "#7a5cc9"}, x: X("Nadia")},
+  chats: {
+    mama: [["d", "L 7ed 22 mars"], [0, "Dhab f l marya dyali, ma t9isih 7ta l nhar l 3ers.", "11:00"], [0, "Reda meskin 7re9 yeddo lisser f l couscous nhar l jem3a. Bqa kayghewwet b7al ila wled.", "11:02"], [1, "Hhhh wled b 3 kilo", "11:05"], ["d", "Lyoum, 28 mars"], [0, "7ellit s sendou9. DHAB MA KAYNCH. W nti ma kaynach!", "10:15"], [0, "Khaltek Zhor katgoul belli hrebti bih. Goul liya belli machi b sa7.", "10:40"]],
+    yassir: [["d", "Sebt 21 mars"], [0, "Sba7 l khir a Sokkar. Wsselt l Fes, ghadi nb9a hna 7ta l ghda m3a l walid.", "09:12"], [1, "Slem 3lih. W jib liya l ghriba.", "09:20"], ["d", "Lyoum, 28 mars"], [0, "Nadia, ila ma bghitinich, goulha liya. Dhab ma kayhemnich.", "12:00"], [0, "Ghir goulha liya.", "12:01"]],
+    reda: [["d", "Sebt 21 mars"], [1, "Reda, fin nta? 3ndna l essayage", "17:00"], [0, "F l coiffeur. Bqa liya nos sa3a.", "17:18"], ["d", "Lkhmis 26 mars"], [0, "Khti, 3lach katsewwli 3la dhab? Kolchi mezyan. Ma t7elli s sendou9 7ta l nhar l 3ers.", "20:30"], [1, "Ana ghir bghit nchoufo.", "20:31"], [0, "Ma tchoufih walo. Kayjib n 7es.", "20:31"]],
+    zhor: [["d", "Lkhmis 26 mars"], [0, "A bnti, dhab dyal 3ersi ana kan t9il. Hadak dyalek khfif b7al l plastique.", "18:00"], [0, "Hezzito b yeddi melli Mama dyalek kant f l kouzina. Ma tgoulihach.", "18:01"], [1, "Khfif?", "18:05"]],
+    sofia: [["d", "L jem3a 27 mars"], [1, "Sofia, n9der nji ne3ess 3ndek ghda? Ma tgoul l 7ta wa7d.", "22:10"], [0, "L lila dyal l 3ers??", "22:11"], [1, "Mchit 3nd l bijoutier. Ghadi nchre7 lik.", "22:12"]]
+  },
+  photos: [["e2fam", "Ana, khouya w l 3ris", "L 7ed 1 mars, 15:00"], ["e2recu", "L reçu dyal dhab dyali", "Tnin 2 mars, 12:30"], ["e2cake", "L gâteau. 3 d les étages!", "L arb3 25 mars, 16:00"]],
+  calls: [["Mama", "Ma jawbtich (19)", "Lyoum, 14:20"], ["Yassir", "Ma jawbtich (7)", "Lyoum, 12:05"], ["Bijouterie Nour", "6 d9aye9", "L jem3a, 10:14"], ["Reda khouya", "Ma jawbch (4)", "L jem3a, 11:00"]],
+  notes: [{id: "todo", t: "L 3ers, l lista", d: "20 mars", b: "- Henna: Lalla Batoul\n- 220 d nass (Mama galt 80)\n- Khalti Zhor b3ida mn l micro\n- Khalti Zhor B3IDA MN L MICRO"},
+    {id: "lock", t: "Ma khassch ybki", d: "27 mars", lock: "Password: kifach kay3ayyet liya Yassir", b: "Dhab li f s sendou9 mzewwer. Khalti Zhor 3ndha l 7e9, khfif.\n\nMchit 3nd Bijouterie Nour. Gal liya belli chi wa7d ba3 dhab dyali l 7anout akhor nhar sebt 21 mars, w chra blasto wa7d mn plastique.\n\nMoul l 7anout sift liya tswira mn l camera. 7attitha f l Coffre.\n\nL code: r ra9m dyal l reçu li tsewwert."}],
+  voices: [{id: "negafa", t: "Lalla Batoul, negafa", d: "L jem3a 27 mars, 19:00", lines: ["A lalla l 3rosa, sme3ini mezyan.", "Ghda tla3i f l 3mmariya, w ma t7erkich.", "L 3am li fat wa7da 7errkat, w l 3mmariya mchat bo7dha.", "(kat7bes)", "W khouk Reda, sewwelni 3la tmen dyal dhab mzewwer. 3lach?"]}],
+  vault: {code: "0758", tip: "Ghalat. Chouf r ra9m f tswira dyal l reçu.", img: "e2cam", cap: "Camera dyal moul dhab li chra", day: "Sebt 21 mars, 17:20", voice: {id: "secret", t: "L li l9a tilifouni", d: "Lyoum, 28 mars, 15:00", lines: ["Ana Nadia. Ma hrebtch.", "Ila goult chkon daba, l 3ers ghadi yweli janaza.", "W ila skett, nass ghadi ygoulo belli ana chefara.", "Bghit chi wa7d berrani ychouf nefs li cheft. Bach n3ref belli ma 7me9tch."]}},
+  events: Object.assign({
+    mama1: {when: ["chats2"], th: "mama", say: ["Nadia? Chefti messages dyali?", "Bnti, wakha tkouni dditih. Ghir rje3i."], opts: [
+      ["Lalla, bntek ma khdat walo. Tsennay chwiya.", ["Chkon nta?? ...", "Kelmtek berrdat liya 9elbi, wakha ma kan3refkch."], "calm"], ["Ana ghir l9it tilifoun.", ["Ya rebbi. 7ta tilifoun mcha."], "found"]]},
+    zhor1: {when: ["note", "c:zhor"], th: "zhor", say: ["Ana golt lihom belli chefara! Ana dima 3ndi l 7e9."], opts: [
+      ["3ndek l 7e9 ghir f l micro.", ["CHNO f l micro??"], "micro"], ["Nti li hezziti dhab, a lalla.", ["Ana? Ana ghir hezzito! Khfif, golt liha khfif!"], null]]}
+  }, chain({img: "e2cam", hi: ["Slam. Ana Nadia.", "Chefti t tswira dyal l bijoutier?"], q1: "Chkon li ba3 dhab?",
+    who: [["Yassir, l 3ris", ["Yassir kan f Fes dak nhar. Chouf messages dyalo."]], ["Reda, khouk", ["...", "Kemmel."], 1], ["Khalti Zhor", ["Khalti ila darha, kon derb kaml 3ref f 5 d9aye9."]]],
+    q2: "Kifach mt2ekked?", why: [["Gal lik ma t7ellich s sendou9", ["Y9der ykoun ghir khayf mn n 7es. Khassni chi 7aja f t tswira."]], ["L fasma f yeddo lisser, w l chemise zer9a", ["Mama galt 7re9 yeddo lisser. W gal liya belli f l coiffeur.", "L9it f tilifoun dyalo wa7d msejjel 'Moul l Fikra'. Kteb lih: 'Beddel dhab b plastique. Fikra fabor, natija b nos.'"], 1], ["Kan f l coiffeur", ["Hadchi li gal. Walakin l camera katgoul chi 7aja khra."]]],
+    q3: ["Reda khouya. 3ndo d dyoun w khayf.", "L 3ers ghda. Chno ndir?"],
+    fin: [["Goulha l d dar kamla, daba", ["3ndek l 7e9. Bezzaf d s sokat."], "truth"], ["Hedri m3a Reda bo7dkom", ["Ghadi n3tih 7ta l fjer."], "reda"], ["Goulha ghir l Yassir", ["Howa ghadi ykoun rajli. Khassni nbda b s sra7a."], "yassir"]]})),
+  endings: {
+    truth: ["9bel l henna", ["Nadia dekhlat l d dar w galt kolchi 9ddam 40 d nass. Khalti Zhor 7ettat l micro bo7dha.", "Reda bka. Ba3 tonobil w rje3 nos dhab.", "L 3ers dar nhar l 7ed. Khfif b dhab, t9il b l bka w d de7k."]],
+    reda: ["7ta l fjer", ["M3a l 5 d sba7, Reda jab dhab. Ba3 tonobilto f lil b nos tmen.", "7ta wa7d ma 3ref. Ghir Nadia, Reda, w nta.", "F l 3mmariya, howa li kan hazz mn 9ddam. W ma 7errekch."]],
+    yassir: ["B jouj", ["Yassir sme3ha kamla, w mn be3d de7k: 'Ana tzewwejt bik nti, machi b l marya dyal mmek.'", "Gal l l 3a2ila belli howa li khebba dhab, bach yje3lha mofaja2a.", "Reda ma 3ref kifach yjawbo. Kaykhelles daba l Yassir, kol chher."]]
+  },
+  lines: {calm: "Mama dyal Nadia 7ettat lik kersi f l 3ers. Bqa khawi, m3a smiya: 'L berrani'.", micro: "Khalti Zhor mazal kat9leb 3la chkon galha."},
+  teaser: ["'Moul l Fikra'. Ilyas 7ta howa kan 3ndo had r ra9m.", "Sebt li jay, tilifoun akhor."],
+  h: {note: "Password: chouf kifach bda Yassir l message dyalo nhar sebt 21 mars.", vault: "7ell Tsawer w chouf l reçu dyal Bijouterie Nour. R ra9m fih 4 d ar9am.", who: "Yassir kan f Fes. Chkon kan mlabes chemise zer9a f t tswira dyal l 3a2ila?", why: "Chouf l yedd f tswira dyal l camera. W 9ra chno galt Mama nhar 22 mars."}
+});
+
+// EPISODE 3: L wasfa
+Object.assign(SCENES, {
+  e3team: BG("#d9b382", "#7a4b32") + SIGN(75, 12, 170, "DAR BSSIBSSA", "#7a2c1f", 17) + MAN(60, 136, .95, {hair: "#3a1f16", long: 1, shirt: "#fff"}) + MAN(160, 128, 1.1, {hair: "#777", shirt: "#fff", beard: "#777"}) + R(136, 62, 48, 34, "#fff", 10) + MAN(258, 136, .95, {hair: "#1d1410", shirt: "#222"}) + TX(60, 232, "Siham", 13) + TX(160, 232, "Ana", 13) + TX(258, 232, "Driss", 13),
+  e3book: PAPER("WASFAT JEDDI", ["Tajine dyal l 7elm", "Kamoun ........ 2", "Khar9oum ...... 1", "Skinjbir ...... 4", "9ronfol ....... 7", "(mktoub b stylo 7mer)"], `<path d="M232 142l30-10" stroke="#d6322b" stroke-width="4"/>`),
+  e3ghita: BG("#9fd0c7", "#e8d6b8") + MAN(130, 128, 1.2, {hair: "#3a1f16", long: 1, shirt: "#e0637c"}) + R(212, 70, 52, 96, "#1b1b1b", 8) + R(217, 78, 42, 78, "#fff") + TX(238, 122, "REC", 13, "#d6322b") + `<path d="M238 166v50" stroke="#333" stroke-width="5"/>`,
+  e3menu: PAPER("DAR ZITOUN - Jdid!", ["Tajine l asrar, 120 DH", "B wasfa 3ti9a dyal jdoud:", "kamoun, khar9oum, skinjbir", "w 7 d l 9ronfol!", "'Sirr li ma 3ndo 7ta wa7d'"])
+});
+EPS.push({
+  title: "L wasfa", owner: "Chef Kamal", day: "Sebt 4 avril", bat: 28, intro: "Sebt. Taxi. W ri7a dyal kamoun jaya mn te7t l korsi. Tilifoun mdehhen b zit.", wid: "Chi wa7d chfer l wasfa dyal jeddo. L restaurant msdoud hadi 3 yam.",
+  nots: [["Dar Bssibssa", "Lyoum 12 3am mn nhar li 7ellina l bab, f 2014! Chokran l kol zbona."], ["Ghita bnti", "Baba, rje3 l d dar. Tajine machi l 7yat kamla."]],
+  pin: "2014", pinTip: "L 3am li 7ellit fih l bab.", unread: ["ghita", "siham"], pass: ["allal"], passTip: "Ghalat. Smiyat jeddi. L 3emma katgoulha f t tasjil.",
+  people: {siham: {n: "Siham (kouzina)", c: "#c2557a"}, driss: {n: "Driss (serveur)", c: "#444f5a"}, ghita: {n: "Ghita bnti", c: "#e0637c"}, khdra: {n: "Moul l khodra", c: "#4a7c59"}, client: {n: "Si Lhoussin (zbon)", c: "#a3632b"}, x: X("Kamal")},
+  chats: {
+    siham: [["d", "Lkhmis 26 mars"], [0, "Chef, Driss khda mnni sarout dyal l mjer. Gal bgha stylo.", "15:10"], [1, "Stylo? F l mjer dyali?", "15:12"], [0, "Rje3ha f 10 d9aye9. Ma jab 7ta stylo hhhh", "15:14"], ["d", "Tlat 31 mars"], [0, "Chef. Dar Zitoun dayrin nefs tajine dyalna. NEFSO.", "13:00"], [1, "Mosta7il.", "13:01"]],
+    driss: [["d", "L jem3a 27 mars"], [0, "Chef, 9ra lia ch7al dyal 9ronfol kay7et f tajine? Zbon sewwel 3la l allergie.", "12:20"], [1, "3 d l 7ebbat. Ma tgoulha l 7ta wa7d.", "12:25"], [0, "3?? Mt2ekked chef? Machi kter?", "12:25"], [1, "3. 3lach?", "12:26"], [0, "Walo walo. Ghir l allergie.", "12:40"], ["d", "L arb3 1 avril"], [0, "Chef, ana ghadi n7bes mn l khdma. L9it blasa khra.", "09:00"]],
+    ghita: [["d", "Lkhmis 26 mars"], [0, "Baba, sewwertek kattayyeb tajine! Vidéo wa3ra", "20:00"], [1, "Ghita! L wasfa sirr! M7iha!", "20:01"], [0, "M7itha m7itha. Walakin kont 3ddit m3ak: 3 d l 9ronfol. Hhhh ana 3arfa sirr", "20:03"], ["d", "Lyoum, 4 avril"], [0, "Machi ana, wellah. Goul liya belli kattye9 fiya.", "10:00"]],
+    khdra: [["d", "Tnin 30 mars"], [0, "Chef, Dar Zitoun 7ta homa bdaw kaychriw mn 3ndi 9ronfol. Kilo wa7d!", "07:30"], [1, "Kilo? Chno kaydiro bih?", "07:35"], [0, "Ma 3reft. Zbayen dyalhom kaykhorjo b snan mnemmlin hhhhh", "07:36"]],
+    client: [["d", "Tlat 31 mars"], [0, "Kamal a khouya, klit f Dar Zitoun. Nefs l ma9la, walakin fommi mat.", "21:00"], [0, "B7al ila 3eddit tbib d snan.", "21:01"]]
+  },
+  photos: [["e3team", "L équipe", "L 7ed 1 mars, 11:00"], ["e3book", "L ktab dyal jeddi", "L arb3 25 mars, 23:10"], ["e3ghita", "Bnti w tilifoun dyalha. Dima.", "Lkhmis 26 mars, 19:50"]],
+  calls: [["Siham (kouzina)", "Ma jawbtich (5)", "Lyoum, 11:00"], ["Dar Zitoun", "1 d9i9a", "L arb3, 16:40"], ["L 3emma Khadouj", "31 d9i9a", "L 7ed, 17:00"]],
+  notes: [{id: "rules", t: "9awanin l kouzina", d: "2014", b: "1. Ma tjrich b sekkin.\n2. Ma tjrich mn l couteau.\n3. Li gal 'ghir chwiya d l mel7' kayghsel l mwa3en.\n4. L pizza machi makla. (Ghita galt n7eyyed hadi)"},
+    {id: "lock", t: "L fakh", d: "25 mars", lock: "Password: smiyat jeddi", b: "F l ktab li f l mjer, kteb 9ronfol = 7. Hada KDOUB. Dert had l fakh bach ila chi wa7d chferha, n3erfo.\n\nS sa7: kamoun 2, khar9oum 1, skinjbir 4, 9ronfol 3.\n\nL code dyal l Coffre howa l 4 d ar9am dyal s sa7, b t tertib li kay7ett l wa7d f tajine. L 3emma katgoulo f t tasjil."}],
+  voices: [{id: "aunt", t: "L 3emma Khadouj", d: "L 7ed 29 mars, 17:40", lines: ["Kamal a wldi, jeddek Allal, llah yrehmo, kan kayghenni l wasfa.", "Kan kaygoul: 'Kamoun lowel, w khar9oum tani...'", "'Skinjbir f talet, w 9ronfol ysed l bab.'", "W ila ghletti f t tertib, kan kaydreb b l mgherfa.", "Ana mazal 3ndi l 3alama."]}],
+  vault: {code: "2143", tip: "Ghalat. L ar9am dyal s sa7, b tertib dyal l oghniya.", img: "e3menu", cap: "L menu jdid dyal Dar Zitoun", day: "Tlat 31 mars, 13:05", voice: {id: "secret", t: "L li ghadi ysme3ni", d: "Lyoum, 4 avril, 12:00", lines: ["Ana Kamal. Jeddi khella liya wa7ed 7aja: wasfa.", "Ghita 3arfa s sa7. Siham 3arfa s sa7. Driss... golt lih s sa7 7ta howa.", "Walakin li ba3ha, ba3 l ghalat.", "Bghit chi wa7d yfekker b 3e9lo, machi b 9elbo."]}},
+  events: Object.assign({
+    ghita1: {when: ["chats2"], th: "ghita", say: ["Baba?? Ntaya online!", "Wach nta zerfan 3liya?"], opts: [
+      ["Ana machi bak. L9it tilifoun dyalo.", ["Ah. 3afak goul lih belli l vidéo m7itha b sa7."], "kind"], ["Chkon khda l wasfa?", ["Machi ana! Ana 7ta l bid ma kan3refch ntayybo!"], null]]},
+    driss1: {when: ["note", "c:driss"], th: "driss", say: ["Chef, sme7 liya 3la l khdma. Dar Zitoun 3tawni blasa dyal manager."], opts: [
+      ["Manager? B had zerba?", ["7it... 3ndi l khibra. F l 9ronfol. F KOLCHI, 9sedt."], "slip"], ["Mabrouk.", ["Chokran chef... 3lach nta mezyan m3aya?"], null]]}
+  }, chain({img: "e3menu", hi: ["Slam. Chef Kamal m3ak.", "Chefti l menu dyalhom? 7 d l 9ronfol. SEB3A."], q1: "Chkon li ba3 l wasfa?",
+    who: [["Ghita, bntek", ["Ghita 3arfa belli 3. Kon ba3tha, kon ktebo 3. Bnti, sm7i liya."]], ["Siham", ["Siham kattayyeb biha kol nhar b 3. Ma temken."]], ["Driss, s serveur", ["Hmmm. Kemmel."], 1], ["Moul l khodra", ["Hadak kaybi3 ghir matecha, w kayghlet f l 7sab."]]],
+    q2: "Walakin Driss ana golt lih 3! Kifach?", why: [["Khda sarout dyal l mjer w 9ra l ktab: 7", ["B DEBT! W melli golt lih 3, 7sab li ana li ghalet!", "Ghita l9at f l facebook dyalo: 'Fikra fabor, natija b nos. Chfer l ktab, bi3 l wasfa.' Chi wa7d smito Moul l Fikra."], 1], ["7bes mn l khdma", ["Kayhbes mnna wa7d kol chher. Machi dalil."]], ["3ndo l allergie", ["L zbon li 3ndo l allergie ma kaynch asslan!"]]],
+    q3: ["Jeddi kan ghadi ydereb b l mgherfa.", "Chno ndir ana?"],
+    fin: [["Khellihom b 7 d l 9ronfol", ["Hhhhh! Khellihom y7er9o fommhom!"], "clove"], ["7ell l bab w 3tih l wasfa s s7i7a l nass kamlin", ["L sirr... l kolchi?"], "open"], ["Sewwel Driss 3lach", ["Khdem m3aya 6 snin. 3ndek l 7e9, khassni nsewwel."], "ask"]]})),
+  endings: {
+    clove: ["Snan mnemmlin", ["Dar Zitoun bqat khddama 3 semanat. Mn be3d 7ell 7daha tbib d snan, w howa li rbe7.", "Dar Bssibssa 3amra kol lila. F l bab mktoub: '3. Machi 7.'", "7ta wa7d ma fhem chno m3naha. Walakin kolchi kayji ysewwel."]],
+    open: ["L wasfa dyal kolchi", ["Kamal ktebha f l 7it, b 7rouf kbar. Ghita sewwratha: 2 million d l vues.", "Daba kol dar f l medina kattayyeb tajine dyal Allal.", "L 3emma Khadouj bkat. Mn be3d dreb Kamal b l mgherfa."]],
+    ask: ["6 snin", ["Driss gal: 'Mrati 7amla, w nta ma zedtini 7ta derhem f 6 snin.'", "Kamal sket. Hadi ma kantch f l wasfa.", "Driss rje3. B l khlass jdid. W ma bqach kayqerreb l l mjer."]]
+  },
+  lines: {kind: "Ghita dart vidéo: 'Chi wa7d l9a tilifoun dyal baba w rje3 lih l 3a2ila.'", slip: "Driss mazal kaytfekker l message dyal l 9ronfol f lil."},
+  teaser: ["Moul l Fikra, l merra talta.", "Li kaysme3o, kaytkhlesso. Li kaykhelles, chkon?"],
+  h: {note: "Sme3 L 3emma Khadouj f Tasjilat. Katgoul smiyat jeddo f lowel.", vault: "Note l mefto7a fiha l ar9am s s7a7. T tertib f t tasjil: kamoun, khar9oum, skinjbir, 9ronfol.", who: "Li ba3 l wasfa ma kanch 3aref belli 7 kdoub. Chkon 9ra l ktab li f l mjer?", why: "9ra Siham nhar lkhmis 26 mars. Chkon bgha 'stylo'?"}
+});
+
+// EPISODE 4: Jnoun live
+const SHOES = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0c0-14 10-16 16-16l14 8c8 4 14 2 14 8zM4 0c0-14 10-16 16-16l14 8c8 4 14 2 14 8z" fill="#f2f2f2" stroke="#555" stroke-width="2"/><path d="M-26-12l8 6M-22-14l8 6" stroke="#2fae5a" stroke-width="4"/><path d="M18-12l8 6M22-14l8 6" stroke="#f08a1d" stroke-width="4"/></g>`;
+Object.assign(SCENES, {
+  e4villa: BG("#2b2f4a", "#1d2a22") + `<circle cx="262" cy="42" r="22" fill="#f3ecc8"/>` + R(80, 70, 160, 110, "#59606e") + `<path d="M70 72l90-46 90 46z" fill="#3c2f35"/>` + R(98, 90, 34, 36, "#11131c") + R(188, 90, 34, 36, "#e6c15a") + R(142, 126, 36, 54, "#2a1c18") + R(20, 176, 280, 6, "#222") + R(24, 140, 54, 30, "#e8e2cf", 2) + TX(51, 161, "N° 1936", 13, "#7a2c1f"),
+  e4zak: BG("#bcd3e0", "#8d8377") + MAN(150, 96, 1.05, {hair: "#1d1410", shirt: "#8a5cc2"}) + `<path d="M132 206v18M172 206v18" stroke="#2c3440" stroke-width="20"/>` + SHOES(150, 236, 1.05) + R(214, 90, 60, 40, "#222", 5) + `<circle cx="232" cy="110" r="13" fill="#5b7c93"/>`,
+  e4coco: BG("#f0d58a", "#a3632b") + `<path d="M60 176h200" stroke="#6d4327" stroke-width="10"/><path d="M130 172c-22-60 10-104 40-104s46 40 20 104z" fill="#3aa655"/><path d="M150 172l-10 50 18 0 8-50z" fill="#2f7fc4"/><circle cx="172" cy="90" r="6" fill="#fff"/><circle cx="173" cy="90" r="3" fill="#111"/><path d="M190 88c22 0 22 26 6 26l-8-12z" fill="#e0a52b"/><path d="M140 112c-14 20-10 44 4 54 12-16 12-40-4-54z" fill="#d6322b"/>`,
+  e4ghost: BG("#20242e", "#161a20", 180) + R(30, 30, 60, 150, "#0c0e13") + R(230, 50, 60, 50, "#30384a") + `<path d="M112 210c-8-90 4-150 48-150s56 60 48 150l-16-10-16 12-16-12-16 12-16-12z" fill="#e9ecf2"/><ellipse cx="146" cy="100" rx="8" ry="12" fill="#111"/><ellipse cx="176" cy="100" rx="8" ry="12" fill="#111"/><ellipse cx="161" cy="130" rx="8" ry="11" fill="#111"/>` + SHOES(160, 226, 1.1) + CAMO("SIMO CAM", "10-04  00:13")
+});
+EPS.push({
+  title: "Jnoun live", owner: "Simo Vlogs", day: "Sebt 18 avril", bat: 30, intro: "Te7t l korsi kayn tilifoun m3a sticker: 'ABONNE!'. Kayresonni bo7do kol 2 d9aye9.", wid: "Youtubeur chaf jenn f villa mhejjra. Mn dak lil ma khrejch mn bito.",
+  nots: [["SimoTube", "Mabrouk! Wsselti l 7540 abonnés. Chno ghadi tsewwer lyoum?"], ["Mama", "Simo khrej mn te7t l frach. L jenn ma kayakolch l msemmen."]],
+  pin: "7540", pinTip: "Ch7al mn wa7d mabonné 3ndi lyoum.", unread: ["zak", "mama"], pass: ["coco", "koko"], passTip: "Ghalat. Li kaygoul 'like w abonne' kter mnni. 3ndo rich.",
+  people: {zak: {n: "Zakaria (camera)", c: "#8a5cc2"}, mama: {n: "Mama", c: "#c2557a"}, hiba: {n: "Hiba (montage)", c: "#2f8f6b"}, gard: {n: "3ssas dyal l villa", c: "#a3632b"}, fans: {n: "Fans VIP", c: "#3a7bd5"}, x: X("Simo")},
+  chats: {
+    zak: [["d", "Lkhmis 9 avril"], [0, "Sat, l lila villa dyal jnoun. Ana ghadi nb9a berra m3a l camera tanya. Nta dkhol bo7dek.", "22:00"], [1, "Bo7di?? 3lach bo7di?", "22:01"], [0, "Kayjib l vues.", "22:01"], ["d", "L jem3a 10 avril"], [0, "RAK CHEFTI DAKCHI??? 400 000 vues f lila!!", "09:00"], [1, "Zak, kan 9ddami b 2 metro. Ana ma kansewwerch 3awed.", "09:30"], [0, "La la la! Khassna l jozz2 2! Daba!", "09:30"]],
+    mama: [["d", "Tnin 13 avril"], [0, "Simo, 3ndek 4 yam te7t l frach.", "10:00"], [0, "Ana siyye9t te7tek b l balai.", "10:05"], [1, "Chokran.", "10:06"]],
+    hiba: [["d", "L jem3a 10 avril"], [0, "Ana kanmonter l vidéo. L jenn dyalek kay3tes.", "14:00"], [1, "CHNO", "14:00"], [0, "F d d9i9a 13. 'Atchoum'. Smi7a, chefti chi jenn 3ndo r rwa7?", "14:01"], [1, "Zak gal belli s sout dyal ri7", "14:05"], [0, "Zak howa li 3ndo r rwa7 hadi simana.", "14:06"]],
+    gard: [["d", "L arb3 8 avril"], [0, "Ana ghadi l Marrakech 7ta l l 7ed. S sarout te7t l pot dyal n na3na3. Ma tkessro walo.", "12:00"], [1, "Kaynin jnoun b sa7?", "12:01"], [0, "Ana 3endi 20 3am hna. L 7aja wa7da li kat khawwef hiya l facture dyal d daw.", "12:03"]],
+    fans: [["d", "L jem3a 10 avril"], ["Aya_07", "Simo wa3er!!! Ma n3estch!!", "10:10"], ["Moha", "Jenn labes sberdila? hhhhhh", "10:12"], ["Aya_07", "Skot a Moha", "10:12"], ["Moha", "Walakin b sa7 chouf rejlih", "10:13"]]
+  },
+  photos: [["e4villa", "Villa dyal jnoun", "Lkhmis 9 avril, 22:40"], ["e4zak", "Zak w sberdila jdida, khit khder w khit limouni", "L 7ed 5 avril, 17:00"], ["e4coco", "Coco, l assistant dyali", "Sebt 4 avril, 12:00"]],
+  calls: [["Zakaria (camera)", "Ma jawbtich (31)", "Lyoum, 13:00"], ["Hiba (montage)", "8 d9aye9", "L jem3a, 14:20"], ["Imam l jame3", "22 d9i9a", "L jem3a, 08:00"]],
+  notes: [{id: "ideas", t: "Afkar dyal vidéos", d: "1 avril", b: "- 24 sa3a f l 7emmam (rfedouni)\n- Klit ghir l b9oula simana (tbib)\n- Coco kay7kem 7yati (AKTAR VUES)\n- Villa dyal jnoun (fikra dyal Zak)"},
+    {id: "lock", t: "Ila mt", d: "11 avril", lock: "Password: li kaygoul 'like w abonne' kter mnni", b: "Dkhelt l villa bo7di. F d d9i9a 13, tle3 mn l 7it.\n\nByed, twil, w kaygoul 'Khrojjjj'. Hrebt w khellit sberdila wa7da.\n\nSewwertou b tilifoun 9bel ma nhreb. Ma 9dertch nchouf t tswira 3awed. 7attitha f l Coffre.\n\nL code: r ra9m li mktoub f l bab dyal l villa."}],
+  voices: [{id: "coco", t: "Coco kayhder", d: "L 7ed 12 avril, 11:00", lines: ["Like w abonne! Like w abonne!", "Simo khawwaf! Simo khawwaf!", "(sout dyal Zak): Skot a Coco!", "Khrojjjj! Khrojjjj!", "Zak meskhout! Like w abonne!"]}, {id: "imam", t: "L imam", d: "L jem3a 10 avril, 08:20", lines: ["A wldi, l jenn ma kaylbesch sberdila.", "9ra l ma3oudatayn w ne3ess.", "W 7eyyed smiti mn l vidéo."]}],
+  vault: {code: "1936", tip: "Ghalat. R ra9m dyal l villa f Tsawer.", img: "e4ghost", cap: "L JENN. Ma tchoufhach f lil.", day: "L jem3a 10 avril, 00:13", voice: {id: "secret", t: "L ay wa7d chja3 mnni", d: "Lyoum, 18 avril, 10:00", lines: ["(sout wati) Ana Simo. Ana te7t l frach.", "Coco kaygoul 'Khrojjj' b nefs sout dyal l jenn. Coco 3mro ma mcha l l villa.", "Ya3ni l jenn ja l d dar dyali.", "Ana ma n9derch nchouf t tswira. Chouf nta. 3afak."]}},
+  events: Object.assign({
+    mama1: {when: ["chats2"], th: "mama", say: ["Simo 3tit tilifounek l moul taxi bach yjib lik l pain, w nsah 3ndo. Chkon hada li online?"], opts: [
+      ["Ana li l9ito. Wldek mezyan?", ["Kaykol msemmen te7t l frach. Mezyan b7al l 9ett."], "msemmen"], ["Ana l jenn.", ["Marhba. Aji tghsel l mwa3en."], "jenn"]]},
+    zak1: {when: ["note", "c:zak"], th: "zak", say: ["Simo! L jozz2 2 l lila. L jenn wajed. 9SEDT, l villa wajda."], opts: [
+      ["L jenn wajed?", ["Ghlett f l ktaba! L clavier!", "Atchoum."], "atchoum"], ["Chno n9iyas dyal sberdila dyalek?", ["42. 3lach?", "...3LACH?"], "size"]]}
+  }, chain({img: "e4ghost", hi: ["Ana Simo. Chefti t tswira?", "Goul liya belli kayban fiha chi 7aja. Wla la. Ma tgoulch. Goul."], q1: "CHKON HADAK?",
+    who: [["Jenn 7a9i9i", ["3refttt! Ana ghadi nsken te7t l frach! ...", "Tsenna. Hiba galt kay3tes. Chouf mezyan 3afak."]], ["L 3ssas dyal l villa", ["L 3ssas kan f Marrakech 7ta l l 7ed."]], ["Zakaria, moul l camera", ["ZAK?! S sa7bi Zak?!"], 1], ["Hiba", ["Hiba katkhaf mn l farachat."]]],
+    q2: "Kifach 3refti?!", why: [["3ndo r rwa7", ["Nos l medina 3ndha r rwa7 f avril."]], ["Sberdila: khit khder w khit limouni", ["...", "KHTARIT M3AH DIK SBERDILA!!!", "L9it f l PC dyalo chi 7ed smito 'Moul l Fikra': 'Dir jenn, tjib l vues. Fikra fabor, natija b nos.'"], 1], ["Kan berra m3a l camera", ["Hadchi li gal howa. Walakin chkon chafo berra?"]]],
+    q3: ["9 yam te7t l frach. 3la 9bel WA7ED F DRAP.", "Kifach nrje3ha lih?"],
+    fin: [["Khawwfo nta: jozz2 2", ["Hhhhhhh. Coco, jib d drap."], "prank"], ["Goul l nass l 7a9i9a live", ["400 000 wa7d ghadi yde7ko 3liya... Yallah."], "live"], ["Hder m3ah b hdou2", ["Howa s sa7bi mn l 9ism lowel. Wakha."], "talk"]]})),
+  endings: {
+    prank: ["Jozz2 2", ["Zak dkhel l villa bach ywejjed. L 3ssas, Hiba w Mama kano kaytsennawh, b 3 d drapa.", "Mama kant l aktar ro3b: hezzat l balai.", "1 million d l vues. Zak n3ess te7t l frach dyal Simo simana."]],
+    live: ["Bla filtre", ["Simo gal kolchi, w werra sberdila. L abonnés tla3o l 90 000.", "Nass 7ebboh 7it gal 'kheft'. 7ta wa7d ma kaygoulha.", "Coco dkhel f l live w gal: 'Simo khawwaf!' Aktar vidéo mchat."]],
+    talk: ["S sa7bi", ["Zak gal: 'Kont khayf l chaîne tmout w tb9a bla khdma.' Simo gal: 'Kont khayf nmout ana.'", "De7ko 7ta bkaw. Msa7o l vidéo.", "L chaîne daba smitha 'Simo w Zak'. L jenn 3ndo rubrique."]]
+  },
+  lines: {jenn: "Mama dyal Simo mazal katsennak l l mwa3en.", size: "Zak chra sberdila jdida. Bla khyout."},
+  teaser: ["R rab3a. Ilyas, Reda, Driss, Zak.", "Kolhom sme3o l nefs l ra9m. Chkon li kay3refhom kamlin?"],
+  h: {note: "Chouf Tsawer: l assistant dyal Simo 3ndo rich. Smito mktouba.", vault: "7ell tswira dyal l villa. R ra9m 7da l bab.", who: "L 3ssas f Marrakech. L jenn kay3tes. Chkon 3ndo r rwa7?", why: "Chouf rejlin dyal l jenn, w rejlin f tswira dyal Zak."}
+});
+
+// EPISODE 5: L imti7an
+Object.assign(SCENES, {
+  e5board: BG("#cdbb98", "#8a6a4a", 190) + R(24, 20, 272, 142, "#6d4327", 4) + R(32, 28, 256, 126, "#1f4d3d") + TX(160, 56, "Ex 4", 20) + TX(160, 100, "12 x 12 x 12 = ?", 26) + TX(160, 138, "(bla calculatrice a Adam)", 13, "#cfe3da") + R(60, 162, 40, 7, "#fff") + R(110, 162, 26, 7, "#ffd166"),
+  e5class: BG("#e5dcc4", "#9a7b57") + MAN(56, 138, .85, {hair: "#1d1410", shirt: "#345c8a"}) + MAN(130, 138, .85, {hair: "#3a1f16", long: 1, shirt: "#c2557a"}) + MAN(212, 120, 1.1, {hair: "#5a3b22", long: 1, shirt: "#3b7f5c"}) + MAN(284, 134, .85, {hair: "#999", shirt: "#777", beard: "#999"}) + TX(56, 232, "Adam", 13) + TX(130, 232, "Kenza", 13) + TX(212, 232, "Ana", 13) + TX(282, 232, "Si Fouad", 13),
+  e5paper: PAPER("IMTI7AN - 2 BAC", ["Lkhmis 30 avril, 08:30", "Ex 1: L jaberiyat", "Ex 2: L handassa", "Ex 3: Ch7al dyal l bid?", "Ex 4: Sirr", "Copie: Mme Laila"]),
+  e5leak: PAPER("IMTI7AN - 2 BAC", ["Lkhmis 30 avril, 08:30", "Ex 1: L jaberiyat", "Ex 2: L handassa", "Ex 3: Ch7al dyal l bid?", "Ex 4: Sirr"], `<g fill="none" stroke="#8a5a2b"><circle cx="222" cy="176" r="34" stroke-width="7" opacity=".75"/><circle cx="222" cy="176" r="29" stroke-width="2" opacity=".6"/></g><circle cx="180" cy="210" r="5" fill="#8a5a2b" opacity=".7"/>`)
+});
+EPS.push({
+  title: "L imti7an", owner: "Mme Laila", day: "Sebt 2 mai", bat: 24, intro: "Had l merra moul taxi ma gal walo. Ghir sowwel: '3refti l 7issab?'. Tilifoun kan te7t l korsi.", wid: "L imti7an tserreb 9bel b nhar. Kaygoulo belli Mme Laila ba3to.",
+  nots: [["2 BAC B", "Madame, wach baqa l 7issa tnin m3a 08:30 kif dima?"], ["Si l Moudir", "Mme Laila, rakom mwe99fa 7ta l l ba7t."]],
+  pin: "0830", pinTip: "S sa3a li kaybda biha n nhar dyali.", unread: ["mudir", "adam"], pass: ["canberra", "kanbera", "kanberra", "canbera"], passTip: "Ghalat. 3asimat Ostralia. Machi Sydney!",
+  people: {mudir: {n: "Si l Moudir", c: "#4d6b8a"}, fouad: {n: "Si Fouad (tabi3a)", c: "#777"}, adam: {n: "Adam, 2 BAC", c: "#345c8a"}, kenza: {n: "Kenza, 2 BAC", c: "#c2557a"}, cls: {n: "2 BAC B", c: "#3a7bd5"}, x: X("Laila")},
+  chats: {
+    mudir: [["d", "Tnin 27 avril"], [1, "Si l Moudir, sifet lik l imti7an f zarf msdoud. Nos5a wa7da 3ndi, w wa7da l tabi3a.", "16:00"], [0, "Mezyan. Ana ma ghadich n7ello 7ta l lkhmis.", "16:10"], ["d", "Lkhmis 30 avril"], [0, "MADAME. L imti7an kan f tilifounat dyal l wlad mn lbare7!", "09:15"], [0, "Z zarf dyali mazal msdoud. Ya3ni ghir nti.", "09:16"]],
+    fouad: [["d", "Tlat 28 avril"], [0, "Mme Laila, tb3t l 40 nos5a. Kolchi f l mjer.", "11:00"], [0, "Sme7i liya, l 9ahwa dyali t9elbat chwiya 3la l wr9a lowla. Ghir chwiya. Ma katbanch.", "11:02"], [1, "Ma kayn mochkil Si Fouad. Lou7ha w tbe3 wa7da jdida.", "11:05"], ["d", "Lyoum, 2 mai"], [0, "Ana m3akom a Madame. Nass hdertom khayba.", "09:30"]],
+    adam: [["d", "L arb3 29 avril"], [0, "Madame, chi wa7d kaybi3 l imti7an b 200 DH. Ana ma chrit walo!", "20:40"], [1, "Chkon?", "20:42"], [0, "Ra9m bla smiya. Kayktb: 'Fikra fabor'. Ma fhemtch.", "20:43"], [0, "W ana asslan ghadi njib 20 bla bih", "20:43"]],
+    kenza: [["d", "L arb3 29 avril"], [0, "Madame, sme7i liya. Ana chrit.", "22:00"], [0, "Khlesst 200 DH. Bba gal ila ma jbtch l mou3eddel ghadi y7ebbesni mn l 9raya.", "22:01"], [0, "Hahiya t tswira li sifto liya. Ana ghadi nmout.", "22:02"], [1, "Ma ghadi tmouti walo. Sifti liya t tswira.", "22:05"]],
+    cls: [["d", "Tnin 27 avril"], ["Adam", "Madame, sou2al 3: 3asimat Ostralia?", "18:00"], ["Yassine", "Sydney, sahla", "18:01"], [1, "Hahowa. 31 mn 32 ktbo Sydney. Hiya CANBERRA. Ana ghadi n7bes ta9afa 3amma.", "18:05"], ["Kenza", "Hhhhh Canberra kif Sidi Kacem dyalhom", "18:06"], ["d", "Lyoum, 2 mai"], ["Yassine", "Madame rje3i. Si l Moudir howa li kay9erri 7na daba. N3esna kamlin.", "10:00"]]
+  },
+  photos: [["e5board", "Sebbourti l 7biba", "Tnin 27 avril, 10:20"], ["e5class", "L 7efla dyal l madrasa", "Sebt 25 avril, 15:00"], ["e5paper", "Nos5a dyali. N9iya, f dar.", "Tnin 27 avril, 15:30"]],
+  calls: [["Si l Moudir", "2 d9aye9", "Lkhmis, 09:20"], ["Kenza, 2 BAC", "41 d9i9a", "L arb3, 22:10"], ["Si Fouad (tabi3a)", "Ma jawbch", "Lkhmis, 10:00"]],
+  notes: [{id: "exc", t: "A3dar dyal l wlad", d: "avril", b: "- L kelb kla l cahier (ma 3ndoch kelb)\n- Jeddi mat (l merra 4)\n- L wifi t9te3, ma 9dertch nektb f l wr9a\n- 'Kont kanfekker f l 7yat' (Adam, 9belto)"},
+    {id: "lock", t: "L ba7t dyali", d: "30 avril", lock: "Password: 3asimat Ostralia", b: "3 d n nosa5: Dyali, n9iya, f dar. Dyal l Moudir, f zarf msdoud. Dyal t tabi3a.\n\nKenza sifttat liya t tswira li tba3at. Fiha chi 7aja ma kaynach f nos5a dyali. Bghit chi wa7d ychoufha b 3inin jdad.\n\n7attitha f l Coffre.\n\nL code: l jawab dyal Ex 4 f s sebboura."}],
+  voices: [{id: "kenza", t: "Kenza kat9ra l message", d: "L arb3 29 avril, 22:20", lines: ["Madame, ktb liya hakka:", "'L 7ma9 kay7fed, d dki kaychri. 200 DH.'", "'Had l 3am ghadi ykoun tarikhi.'", "Chkon kayhder hakka, madame?", "Ana 3refna ghir belli t tba3a kant sekhouna. L wr9a kant f tswira 7da chi machine."]}],
+  vault: {code: "1728", tip: "Ghalat. 12 x 12 = 144. W 144 x 12 = ?", img: "e5leak", cap: "T tswira li tba3at l l wlad", day: "L arb3 29 avril, 19:58", voice: {id: "secret", t: "L ta wa7d ma f l 9ism", d: "Lyoum, 2 mai, 11:00", lines: ["Ana Laila. 22 3am w ana kan9erri.", "Kangoul l wlad: 'l jawab bla barhan ma kayswa walo.'", "Ana 3ndi jawab. Khassni l barhan.", "9aren l wra9. B hdou2. Ma t9ellebch 3la l ghalet, 9elleb 3la l ferq."]}},
+  events: Object.assign({
+    cls1: {when: ["chats2"], th: "cls", say: ["Madame online!!!", "Madame, l Moudir ktb '2 + 2 = 5' f s sebboura."], opts: [
+      ["9ra w skot a Yassine.", ["7ADER MADAME", "(kolchi 7ett l vu)"], "strict"], ["Goul lih yberhen.", ["Hhhhh golnaha lih. Khrej mn l 9ism."], "proof"]]},
+    f1: {when: ["note", "c:fouad"], th: "fouad", say: ["Madame, sme3t belli 3ndek tswira. M7iha. L salamat dyalek."], opts: [
+      ["Chkon galha lik?", ["7ta wa7d. L 7it 3ndhom wednin."], "ear"], ["Wach baqi katchreb l 9ahwa?", ["L 9ahwa? 3lach l 9ahwa?!"], null]]}
+  }, chain({img: "e5leak", hi: ["Slam. Mme Laila.", "9arenti l wra9?"], q1: "Chkon li serreb l imti7an?",
+    who: [["Adam", ["Adam ghadi yjib 20 bla bih. W howa li 3lemni."]], ["Si l Moudir", ["Z zarf dyalo ba9i msdoud. Mohim, 7ta l 3a9l dyalo."]], ["Si Fouad, moul tabi3a", ["Kemmel. L jawab bla barhan..."], 1], ["Kenza", ["Kenza chrat, ma ba3tch. W bkat 41 d9i9a."]]],
+    q2: "L barhan?", why: [["T tebla dyal l 9ahwa f l wr9a", ["20/20.", "Khwa l 9ahwa 3la n nos5a lowla, w howa li gal liya. N nos5a dyali n9iya.", "3tarf liya. Gal: 'Wa7d smito Moul l Fikra. Khda n nos.'"], 1], ["Gal liya m7i t tswira", ["Mriba, walakin machi barhan. 12/20."]], ["Ma jawebch 3la tilifoun", ["Hadi 4/20 a wldi."]]],
+    q3: ["Si Fouad bqa lih 5 chhour l t te9a3od.", "W 32 wled bla imti7an. Chno ndiro?"],
+    fin: [["Goulha l l Moudir b l wr9a f yeddek", ["B l barhan. Kif dima."], "proof"], ["Khelli Si Fouad ymchi bo7do ygoulha", ["3tih weekend. B7al l wajib."], "home"], ["Dir imti7an jdid, w 3tihom kamlin forsa", ["W l wlad li chraw? ... 7ta homa. Wakha."], "again"]]})),
+  endings: {
+    proof: ["20/20", ["L Moudir chaf t tebla, w chaf Si Fouad, w chaf l 9ahwa li f yeddo.", "Laila rje3at l l 9ism. L wlad we9fo. Ktbat f s sebboura: 'Sme7t likom. Ex 4.'", "31 mn 32 jawbo s7i7. Yassine ktb: Sydney."]],
+    home: ["L wajib", ["Tnin, 08:00, Si Fouad kan 9ddam l bab dyal l Moudir. Rje3 l flous kamlin, 200 b 200.", "Kan bgha ykhelles l 3amaliya dyal mrato. 7ta wa7d ma kan 3aref.", "L asatida jem3o lih. Laila hiya lowla."]],
+    again: ["L imti7an jdid", ["Laila dart 32 imti7an mkhtalfin. Se3b? B zzaf. 7ta l hiya bkat.", "Kenza jabt 14. Bla ma tchri. Bbaha 3ell9ha f s salon.", "Adam jab 19,5. Mazal kayhder 3la dik n nos."]]
+  },
+  lines: {proof: "L Moudir mazal kayberhen belli 2 + 2 = 5.", strict: "2 BAC B 7ettat had l message f tswira: '9ra w skot a Yassine.'"},
+  teaser: ["'Had l 3am ghadi ykoun tarikhi.'", "Fin sme3ti had l kelma?"],
+  h: {note: "9ra l group 2 BAC B. 31 mn 32 ghelto, walakin Mme Laila galt l jawab.", vault: "7ell tswira dyal s sebboura. 12 x 12 x 12.", who: "3 d n nosa5. Dyal Laila n9iya, dyal l Moudir msdouda. Chkon bqa?", why: "Chouf l wr9a li tserrbat, lte7t f limen. W 9ra Si Fouad nhar tlat."}
+});
+
+// EPISODE 6: L gardien
+const GLOVE = (x, y, f = "#f0b429") => `<g transform="translate(${x} ${y})"><path d="M-30 50V0c0-8 10-8 10 0v-26c0-9 13-9 13 0v-8c0-9 13-9 13 0v8c0-9 13-9 13 0V4c6-10 18-8 14 4L18 50z" fill="${f}" stroke="#7a5a12" stroke-width="2"/><rect x="-32" y="46" width="52" height="16" rx="4" fill="#222"/></g>`;
+Object.assign(SCENES, {
+  e6team: BG("#8cc3dc", "#4f9a4c", 150) + MAN(52, 136, .82, {hair: "#1d1410", shirt: "#e8e8e8"}) + MAN(120, 128, .95, {hair: "#241812", shirt: "#2fae5a"}) + MAN(194, 132, .88, {hair: "#2b1c15", beard: "#2b1c15", shirt: "#e8e8e8"}) + MAN(270, 134, .88, {hair: "#5a4030", shirt: "#7d4a8c", mood: 14}) + TX(52, 232, "Karim", 13) + TX(120, 232, "Ana 23", 13) + TX(194, 232, "Hamza", 13) + TX(270, 232, "Mourad", 13),
+  e6gloves: BG("#3c5a3a", "#2f4a2e") + GLOVE(110, 116) + GLOVE(214, 116) + TX(160, 214, "LMGHNATIS", 20, "#ffd166"),
+  e6stall: BG("#e6d3b0", "#a3632b") + `<path d="M30 60h260l14 30H16z" fill="#7a5cc9"/>` + SIGN(70, 20, 180, "SABOUN KHZAMA", "#5b3f9e", 16) + [0, 1, 2, 3, 4].map(i => R(48 + i * 47, 128, 36, 26, "#a68be0", 4)).join("") + MAN(160, 136, .5, {hair: "#8b3f66", long: 1, shirt: "#c2557a"}) + R(30, 154, 260, 14, "#7b5a3a"),
+  e6foam: BG("#3c5a3a", "#2f4a2e") + GLOVE(110, 116) + GLOVE(214, 116) + [[92, 84, 12], [110, 98, 15], [128, 82, 10], [100, 120, 11], [200, 90, 13], [220, 104, 15], [232, 84, 10], [206, 126, 12]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#b79cf0" opacity=".85"/><circle cx="${c[0] - 3}" cy="${c[1] - 4}" r="${c[2] / 4}" fill="#fff"/>`).join("") + TX(160, 214, "Ri7a: KHZAMA?!", 18, "#d9c9ff")
+});
+EPS.push({
+  title: "L gardien", owner: "Soufiane", day: "Sebt 16 mai", bat: 25, intro: "Tilifoun khder, fih ghobra dyal terrain. Moul taxi galha b7al ila walo: 'Lbare7 kant l final.'", wid: "Derb FC khesro l final 4-0. Kaygoulo belli l gardien ba3 l match.",
+  nots: [["Derb FC", "L maillot jdid wajed! Soufiane: numéro 23."], ["Mama", "A wldi, l koura ghir koura. L 3cha berdat."]],
+  pin: "2323", pinTip: "Numéro dyali, jouj merrat.", unread: ["coach", "mama"], pass: ["lmghnatis", "mghnatis", "l mghnatis", "maghnatis"], passTip: "Ghalat. S smiya li 3ti l les gants dyalo. Chouf Tsawer.",
+  people: {coach: {n: "Coach Bouchaib", c: "#4d6b8a"}, karim: {n: "Karim (gardien 2)", c: "#2f8f6b"}, group: {n: "Derb FC", c: "#3a7bd5"}, hamza: {n: "Hamza", c: "#d9822b"}, mama: {n: "Mama", c: "#c2557a"}, x: X("Soufiane")},
+  chats: {
+    coach: [["d", "Lkhmis 14 mai"], [0, "Soufiane, nta li ghadi tl3eb l final. Karim baqi sghir.", "18:00"], [1, "Chokran coach.", "18:02"], ["d", "L jem3a 15 mai"], [0, "4 d l ahdaf. L koura kant katzle9 mn yeddik b7al s saboun.", "23:00"], [0, "Goul liya l 7a9i9a. Khlessok?", "23:01"], [1, "WELLAH MA KHDIT WALO", "23:02"]],
+    karim: [["d", "Lkhmis 14 mai"], [0, "Mabrouk 3lik l final.", "18:30"], [0, "Ana 3am w ana f l banc.", "18:31"], ["d", "L jem3a 15 mai"], [0, "Fin 7attiti l sac dyalek? L coach bgha nejme3 l matériel.", "19:10"], [1, "F l vestiaire, 7da l bab. 3lach nta li katjme3?", "19:12"], [0, "Ghir bghit n3awen.", "19:12"]],
+    group: [["d", "L 7ed 19 avril"], ["Coach", "Match 1: rb7na 3-1.", "18:00"], ["d", "L 7ed 26 avril"], ["Coach", "Match 2: rb7na 2-0. Bravo Soufiane, 7ta wa7d ma dkhel!", "18:10"], ["d", "L 7ed 3 mai"], ["Coach", "Match 3: 3-2. 9elbi.", "18:05"], ["Mourad", "Tarikhi hhhhh", "18:06"], ["d", "L 7ed 10 mai"], ["Coach", "Demi-finale: 5-4!! F LFINAL!!", "18:20"], ["d", "L jem3a 15 mai"], ["Hamza", "4-0. Bghit nebki.", "22:10"], ["Mourad", "Khsara tarikhiya a sat. Ana kont 7ass biha hhhh", "22:12"], ["Hamza", "Mourad, 3lach katde7ek?", "22:13"], ["Mourad", "Rbe7t f l pronostic. 4-0 b debt. Hhhh ghir zher", "22:14"]],
+    hamza: [["d", "L jem3a 15 mai"], [0, "Khouya ana kantye9 fik. Les gants dyalek, chemmithom?", "23:30"], [1, "3lach?", "23:31"], [0, "Ri7thom b7al l 7emmam dyal jeddati. Khzama.", "23:31"]],
+    mama: [["d", "L jem3a 15 mai"], [0, "Chkon ghsel lik les gants? Mchahed fihom r rghwa. Ana ma ghselthomch.", "23:50"], ["d", "Lyoum, 16 mai"], [0, "Derri dyal moulat s saboun ja sewwel 3lik. Ma bghach ydkhol. Kan kaybki.", "11:00"]]
+  },
+  photos: [["e6team", "Derb FC, 9bel l final", "L jem3a 15 mai, 18:50"], ["e6gloves", "Les gants dyali: Lmghnatis", "Lkhmis 14 mai, 20:00"], ["e6stall", "L mama dyal Karim, l marché", "Sebt 9 mai, 10:00"]],
+  calls: [["Coach Bouchaib", "Ma jawbtich (3)", "Lyoum, 10:00"], ["Ra9m bla smiya", "Ma jawbtich (2)", "Lkhmis, 21:15"], ["Hamza", "17 d9i9a", "L jem3a, 23:35"]],
+  notes: [{id: "sup", t: "3adat 9bel l match", d: "avril", b: "- Limen lowel f sberdila\n- Ma nhderch m3a Mourad (kayjib n 7es)\n- Boussa l Lmghnatis\n- Ma nakolch loubia. ABADAN."},
+    {id: "lock", t: "Ma be3tch l match", d: "15 mai", lock: "Password: smiyat les gants dyali", b: "Lkhmis chi wa7d 3ayyet liya: 'Khesser l match, 5000 DH.' Seddit 3lih.\n\nL jem3a, f lmatch, yeddi kano kayzel9o. B9a kolchi kayghewwet 3liya.\n\nMn be3d l match sewwert les gants. 7attit t tswira f l Coffre.\n\nL code: ch7al dkhel 3liya f kol match mn l 4 lowlin, b tertib. Ar9am l khsara dyali, machi dyal l fer9a."}],
+  voices: [{id: "coach", t: "Coach, 9bel l match", d: "L jem3a 15 mai, 18:00", lines: ["Wlad, sme3oni!", "L koura fiha 11 l3aba, w 3a9l wa7d. Lyoum ana li hazzo.", "Karim, 9bel l match nta li khditi les gants l l vestiaire. Bravo, l3eb jma3i!", "Mourad, 3lach katsewwer nta? Nta 7ta l l3aba ma katl3ebch."]}],
+  vault: {code: "1024", tip: "Ghalat. 3-1, 2-0, 3-2, 5-4: r ra9m tani f kol wa7d.", img: "e6foam", cap: "Les gants, mn be3d l match", day: "L jem3a 15 mai, 22:30", voice: {id: "secret", t: "L li ma kaytferrejch f l koura", d: "Lyoum, 16 mai, 12:00", lines: ["Ana Soufiane. 4 d l ahdaf, w derb kaml sedd bab f wejhi.", "Bghit chi wa7d ma kan f terrain ychouf m3aya.", "Ila l koura zel9at, chi wa7d zelle9ha.", "W ana khayf nkoun 3aref chkon."]}},
+  events: Object.assign({
+    mama1: {when: ["chats2"], th: "mama", say: ["Soufiane, khellit lik l 3cha. Harira. L harira ma katkhserch."], opts: [
+      ["A lalla, wldek khassou ghir chwiya d l we9t.", ["Chkon nta a wldi? Ma 3lich. Aji 7ta nta, kayna harira."], "harira"], ["L harira mzyana.", ["Hadi machi hdert wldi. Wldi kaygoul 'na9sa l mel7a'."], null]]},
+    k1: {when: ["note", "c:karim"], th: "karim", say: ["Soufiane... ila chi wa7d dar chi 7aja khayba 7it kan m9hour, wach katsme7 lih?"], opts: [
+      ["Ila goul l 7a9i9a, ah.", ["..."], "mercy"], ["Chkon had 'chi wa7d'?", ["Wa7d kan3erfo. Mezyan. 3omro 17."], null]]}
+  }, chain({img: "e6foam", hi: ["Slam. Soufiane.", "Chefti r rghwa?"], q1: "Chkon li dar s saboun f les gants?",
+    who: [["Mourad", ["Mourad rbe7 f l pronostic, sa7. Walakin ma dkhelch l l vestiaire. Kan f t tribune m3a l camera."]], ["Karim, l gardien tani", ["Kont khayf tgoulha."], 1], ["Coach Bouchaib", ["L coach bka f l banc. Hadak ma kay3refch ymettel."]], ["Hamza", ["Hamza howa li chemm r ri7a w galha liya."]]],
+    q2: "3lach mt2ekked?", why: [["Kan m9hour f l banc", ["Kolna m9hourin. Khassna r rghwa."]], ["S saboun dyal khzama dyal mmo, w howa li hezz les gants", ["Khzama. Mama dyalo kaybi3o f l marché. W l coach galha f t tasjil.", "Karim werrani message: 'Dir s saboun, tl3eb nta. Fikra fabor, natija b nos.' W mn be3d, 'n nos' kan l pronostic."], 1], ["Bka 9ddam d dar", ["Meskin. Walakin l bka machi dalil."]]],
+    q3: ["Karim 3ndo 17 3am.", "Goul liya nta: chno kaydir l gardien?"],
+    fin: [["L gardien kay7mi 7ta l3abo", ["...ghadi ngoulha l l coach bla smiya."], "save"], ["Karim khasso ygoulha 9ddam l fer9a", ["F l vestiaire. 7da l bab."], "team"], ["3awdo l match, ghir l derb", ["Final jdida? Bla flous, bla pronostic?"], "replay"]]})),
+  endings: {
+    save: ["L arrêt", ["Soufiane gal l l coach: 'Kan saboun. Ma ghadich ngoul chkon.' Coach fhem.", "Karim ja l d dar f lil, w kla harira. Ma hder 7ta wa7d.", "L 3am jay, Karim howa n numéro 23. Soufiane howa li 3tah l maillot."]],
+    team: ["F l vestiaire", ["Karim we9ef w galha. Sket kolchi 2 d9aye9.", "Hamza 3en9o lowel. Mn be3d kolhom. Ri7a dyal khzama f l vestiaire kaml.", "Mourad ma kanch temma. Gal belli 3ndo chghel."]],
+    replay: ["L final d derb", ["L 7ed, 7da l boutique, bla arbitre. 300 wa7d f s stou7a.", "Soufiane 7bes 3 d les penaltys. L wa7d kan b wejho.", "Rbe7 Derb FC 1-0. L hadaf dyal Karim. Kan lla3eb 9ddam."]]
+  },
+  lines: {harira: "Mama dyal Soufiane khellat lik zlafa d harira. Moul taxi klaha.", mercy: "Karim 9ra l jawab dyalek 11 merra."},
+  teaser: ["'N nos' ma kaykounch dima flous.", "Moul l Fikra kaykhelles rasso b l pronostic. W l pronostic kan 4-0. B debt."],
+  h: {note: "Chouf Tsawer: les gants 3ndhom smiya mktouba.", vault: "F l group Derb FC: 3-1, 2-0, 3-2, 5-4. Khod ghir l ahdaf li dkhelo 3la Soufiane.", who: "Chkon hezz l sac? W chkon mmo katbi3 chi 7aja?", why: "R rghwa lounha mauve. Chouf l marché f Tsawer. W sme3 l coach."}
+});
+
+// EPISODE 7: Chefar l 3imara
+Object.assign(SCENES, {
+  e7build: BG("#a8d0e0", "#8d8377", 210) + R(60, 24, 200, 190, "#ecd9b8") + [0, 1, 2].map(r => [0, 1, 2].map(c => R(82 + c * 58, 40 + r * 50, 36, 30, "#5b8fa8") + R(80 + c * 58, 70 + r * 50, 40, 5, "#a3632b")).join("")).join("") + R(142, 180, 36, 34, "#6d4327") + `<path d="M118 58c14 8 18 8 26 0" stroke="#333" fill="none"/>` + TX(160, 20, "3IMARA 9", 14, "#333"),
+  e7fatna: BG("#d8a48f", "#7a3b2e") + MAN(160, 120, 1.3, {hair: "#f1ece0", long: 1, shirt: "#a34a55"}) + R(44, 150, 70, 34, "#f4efe2", 17) + `<circle cx="62" cy="152" r="10" fill="#e0b14a"/><circle cx="80" cy="150" r="10" fill="#e0b14a"/><circle cx="96" cy="153" r="10" fill="#e0b14a"/>` + `<path d="M118 100h30M172 100h30" stroke="none"/>`,
+  e7fur: BG("#4c5a63", "#59636b") + R(90, 80, 140, 60, "#a34a55", 28) + R(90, 80, 60, 60, "#7a2c3b", 28) + [[120, 70], [150, 64], [190, 72], [210, 84], [170, 146], [130, 150], [224, 110], [104, 142]].map((p, i) => `<path d="M${p[0]} ${p[1]}q${i % 2 ? 9 : -9} 7 4 18" stroke="#e2a04f" stroke-width="3" fill="none"/>`).join("") + TX(160, 216, "Ch3er limouni?", 15, "#ffd9a0"),
+  e7cam: BG("#46525a", "#30393f") + [0, 1, 2, 3, 4].map(i => R(20 + i * 56, 200 - i * 26, 60, 40 + i * 26, i % 2 ? "#5b666d" : "#6a757c")).join("") + `<g transform="translate(196 92)"><ellipse rx="44" ry="22" fill="#e2a04f"/><path d="M40-6c30-10 34-46 18-58" stroke="#e2a04f" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="-46" cy="-10" r="20" fill="#e2a04f"/><path d="M-62-22l-3-18 15 9zM-36-26l9-15 5 18z" fill="#e2a04f"/><path d="M-26 16v18M-8 18v18M16 18v18M30 14v18" stroke="#c98838" stroke-width="8" stroke-linecap="round"/><circle cx="-54" cy="-12" r="3.500" fill="#d8ffb0"/><path d="M-86 4c-14 0-16 16 0 16h30l8-10-10-8z" fill="#a34a55"/></g>` + CAMO("DOUROJ 3IMARA 9", "28-05  04:12")
+});
+EPS.push({
+  title: "Chefar l 3imara", owner: "Lalla Fatna", day: "Sebt 30 mai", bat: 27, intro: "Tilifoun m3a l ktaba kbira BEZZAF, w tswira dyal l ka3ba. Moul taxi kayde7ek: 'Hada se3ib.'", wid: "Chi wa7d kaychfer f l 3imara kol lila. Lalla Fatna dayra ba7t.",
+  nots: [["Weld bnti Yahya", "7anna, l code dyal tilifounek sahel: 1 2 3 4. Ma tgoulih l 7ta wa7d!"], ["Yahya", "7anna, 3lach golti lia l code f l marché?"]],
+  pin: "1234", pinTip: "Yahya galha lik. Lfou9. B l ar9am.", unread: ["group", "yahya"], pass: ["couscous", "kesksou", "ksksou", "couscos", "koskso", "kskso"], passTip: "Ghalat. L makla dyal nhar l jem3a. Bla ma nfekkro.",
+  people: {group: {n: "3IMARA 9 (rasmi)", c: "#3a7bd5"}, yahya: {n: "Yahya weld bnti", c: "#2f8f6b"}, omar: {n: "Si Omar (3ssas)", c: "#a3632b"}, khad: {n: "Mama dyal Anas", c: "#c2557a"}, fikra: {n: "Moul l Fikra", c: "#222"}, x: X("Anas")},
+  chats: {
+    group: [["d", "Tnin 25 mai"], ["Si Larbi 2", "CHKON HEZZ BLGHTI L ISRIYA??", "07:10"], ["Hajja Mina", "W ana ka3bat dyal ghzal, kont 7attithom f balkon! 5!", "07:30"], ["Si Larbi 2", "Ana ka3bat ma kanakolhomch, ana kantkellem 3la BLGHA", "07:31"], ["d", "L arb3 27 mai"], ["Yahya", "Mchaw liya 3 jwareb. Kolhom dyal limen. Chkon had l wahch?", "09:00"], ["Hajja Mina", "W 2 m3ale9 kbar li fihom l 7out", "09:20"], [1, "ANA GHADI NCHEDDO. LALLA FATNA.", "09:30"], [1, "Kifach kan7eyyed l 7rouf l kbar", "09:31"]],
+    yahya: [["d", "L arb3 27 mai"], [0, "7anna, rekkebt lik camera f d drouj. Katsewwer ila chi 7aja t7errkat.", "20:00"], [1, "Baraka allahou fik. Wach l camera katchouf 7ta l ghiba?", "20:03"], [0, "La 7anna, ghir l 7araka.", "20:04"], ["d", "L jem3a 29 mai"], [0, "Fin dayra n numéro dyal l coffre? Ma tgoulihch f l group hadchi.", "10:00"], [1, "Ghadi ngoulo ghir f l marché", "10:01"]],
+    omar: [["d", "Lkhmis 28 mai"], [0, "Lalla Fatna, ana n3esst ghir 5 d9aye9 f lil. Mn 2 l 6.", "08:00"], [0, "L bab kan msdoud. 7ta wa7d ma dkhel, 7ta wa7d ma khrej.", "08:02"], [1, "Ya3ni chefar sakn m3ana!", "08:05"]],
+    khad: [["d", "Sebt 23 mai"], [0, "Lalla Fatna, 7na sakna jdad f t talet. Jbna lik ghriba.", "12:00"], [1, "Marhba. Nti mama dyal hadak Anas moul l 7anout?", "12:05"], [0, "Ah. Daba mertah. Bqa liya ghir Batata, kaykhrej f lil w kayrje3 f sba7 fer7an. Ma 3reft fin kaymchi.", "12:08"], [1, "Wled had l we9t.", "12:09"]],
+    fikra: [["d", "L arb3 27 mai"], [0, "Slam a l7ajja. 3ndek chefar f l 3imara? 3ndi fikra: chri 9 d les 9foula mn 3ndi. Fikra fabor, natija b nos.", "11:00"], [1, "Chkon nta?", "11:01"], [0, "Ghir sadi9. Ghadi tkoun 3imara tarikhiya.", "11:02"], [1, "Chno klit l ghda lyoum?", "11:03"], [0, "?", "11:03"], [1, "Li ma kayjawebch 3la l ghda, ma kantye9ch fih. BESLAMA", "11:04"]]
+  },
+  photos: [["e7build", "L 3imara dyalna", "L 7ed 24 mai, 17:00"], ["e7fatna", "Selfie (Yahya li sewwer)", "L jem3a 22 mai, 13:00"], ["e7fur", "Blgha dyal Si Larbi, l9inaha f s stou7a", "L jem3a 29 mai, 18:00"]],
+  calls: [["Hajja Mina", "1 sa3a 52 d9i9a", "L jem3a, 15:00"], ["Hajja Mina", "2 sa3at 10 d9aye9", "Lkhmis, 15:00"], ["L boulis", "3 d9aye9", "Lkhmis, 09:00"], ["Hajja Mina", "47 d9i9a (9sira)", "L arb3, 21:00"]],
+  notes: [{id: "susp", t: "Li kanchekk fihom", d: "26 mai", b: "1. Si Omar: kayn3es bezzaf.\n2. Si Larbi: chfer blghto bo7do?\n3. Yahya: jou3an dima.\n4. Hajja Mina: la. Hiya sa7bti.\n5. Hajja Mina: b sa7 a Fatna, fekkri."},
+    {id: "lock", t: "MILAFF SIRRI", d: "29 mai", lock: "Password: l makla dyal nhar l jem3a", b: "L 7sab dyal chefar, b tertib:\n- L jwareb\n- L blgha\n- L ka3bat\n- L m3ale9\n\nCh7al mn kol wa7da? Hadak howa l code dyal l Coffre.\n\nT tswira dyal l camera f l Coffre. Yahya de7k melli chafha, w ma bghach ygoul liya 3lach. 3inini 3eyyanin."}],
+  voices: [{id: "stake", t: "L mora9aba", d: "Lkhmis 28 mai, 03:50", lines: ["(sout wati) Hna Lalla Fatna. S sa3a 4 na9es 10.", "Ana f d drouj, m3aya atay.", "Kansme3 chi 7aja... khotwat khfaf bezzaf.", "Chkon?!", "...Mrrrw.", "Safi, kan ghir ri7."]}],
+  vault: {code: "3152", tip: "Ghalat. Jwareb, blgha, ka3bat, m3ale9. 7seb mezyan f l group.", img: "e7cam", cap: "Camera dyal d drouj", day: "Lkhmis 28 mai, 04:12", voice: {id: "secret", t: "L l wa7d 3ndo n nder", d: "Lyoum, 30 mai, 09:00", lines: ["Slam. Smiti Fatna, 68 3am, w ma kankhafch.", "Khellit tilifoun f taxi 7it Yahya gal 'sifti t tswira l chi wa7d'.", "Ana hadchi li fhemt.", "Goul liya chkon f t tswira. Ana kanban liya Si Omar, walakin 9sar."]}},
+  events: Object.assign({
+    g1: {when: ["chats2"], th: "group", say: ["Lalla Fatna online! Wach cheddito?"], opts: [
+      ["9rib. Kolchi yb9a f daro.", ["KOLCHI YB9A F DARO, SME3TO??"], "lock"], ["Chkon kaykol 7out f l 3imara?", ["Hajja Mina: ana! 3lach?", "Si Larbi 2: w blghti?"], "fish"]]},
+    f1: {when: ["note", "c:fikra"], th: "fikra", say: ["L7ajja, akhir forsa. 9 d les 9foula."], opts: [
+      ["Chno klit l ghda?", ["...Tajine.", "Ghir jawbt."], "lunch"], ["L chefar ma kay7ellch l bab.", ["Kifach? Chkon hada li kayhder?"], "who"]]}
+  }, chain({img: "e7cam", hi: ["Slam, hna Lalla Fatna. Kanhder mn tilifoun dyal Yahya.", "WA CHEFTI?"], q1: "CHKON CHEFAR?",
+    who: [["Si Omar, l 3ssas", ["Ana golt 7ta ana! Walakin Yahya kayde7ek w kaygoul 'chouf d dneb'. Ina dneb?"]], ["Batata, l 9ett dyal Anas", ["L 9ETT??", "Kemmel, kemmel."], 1], ["Yahya", ["Yahya jou3an, walakin ma kaykolch blgha."]], ["Moul l Fikra", ["Hadak ma 3refch ygoul liya chno kla. Walakin l bab kan msdoud."]]],
+    q2: "W d dalil a wldi? Ana 3ndi milaff.", why: [["Kaykhrej f lil w kayrje3 fer7an", ["7ta Yahya kaydir hakka f sebt."]], ["Ch3er limouni 3la l blgha, w dneb f t tswira", ["Ch3er limouni! W 'Mrrrw'! Ma kanch ri7!", "Ana dert l 3cha m3a chefar f d drouj w ma 3refthach!"], 1], ["Kay7ebb l 7out", ["7ta Hajja Mina kat7ebb l 7out."]]],
+    q3: ["Si Larbi bgha y3ayyet l boulis 3la 9ett.", "Chno l 7okm dyalek?"],
+    fin: [["Mahkama f s stou7a", ["MAHKAMA! Ana l 9adiya!"], "court"], ["Batata yweli l 3ssas dyal lil", ["Hsen mn Si Omar. Bezzaf."], "guard"], ["3recha dyal 7out l kolchi", ["Hajja Mina ghadi tmout b l fer7a."], "fish"]]})),
+  endings: {
+    court: ["Batata didd l 3imara 9", ["Hajja Mina mo7amiya. Si Larbi chahed. Batata n3es f west l mahkama.", "L 7okm: 7out merra f simana, w yrje3 l jwareb.", "Rje3 wa7ed. Dyal lisser. 7ta wa7d ma 3ref dyal chkon."]],
+    guard: ["L 3ssas jdid", ["Batata khda badge. Mktoub fih: 'AMN'.", "Mn dak n nhar ma ghab walo f l 3imara. Ghir Si Omar, li daba kayn3es b rra7a.", "Moul l Fikra ma ba3 7ta 9fel."]],
+    fish: ["L 3recha", ["Kol l 3imara f s stou7a. 6 kilo dyal s serdin.", "Mama dyal Anas w Lalla Fatna hedro 5 sa3at. Hajja Mina gharet.", "Batata kla 7ta chba3, w hezz blgha w hwa mchi."]]
+  },
+  lines: {lunch: "Lalla Fatna: 'Tajine f nhar l arb3? Hadak kay kdeb.'", who: "Moul l Fikra 3ref belli chi wa7d jdid kay9ra l messages."},
+  teaser: ["Batata bri2. Ta9riban.", "Walakin Moul l Fikra daba kayktb l nass li fo9 60 3am. Chkon jay?"],
+  h: {note: "Nhar l jem3a, f kol dar f l Meghrib. B l khdra w l 7em.", vault: "F l group: ch7al mn jwareb (Yahya), blgha (Si Larbi), ka3bat w m3ale9 (Hajja Mina)?", who: "L bab msdoud, khotwat khfaf, w chi wa7d kay7ebb l 7out. 9ra Mama dyal Anas.", why: "Chouf t tswira dyal l blgha: chno lase9 fiha?"}
+});
+
+// EPISODE 8: L magana
+const WALLP = f => `<rect width="320" height="240" fill="${f}"/>` + [0, 1, 2, 3, 4, 5].map(i => [0, 1, 2, 3].map(j => `<path d="M${28 + i * 54} ${14 + j * 62}l12 17-12 17-12-17z" fill="#ffd166" opacity=".8"/>`).join("")).join("");
+Object.assign(SCENES, {
+  e8clock: BG("#e6d3b0", "#8a6a4a", 214) + SIGN(80, 8, 160, "L KBIRA, 1920", "#7a2c1f", 14) + R(100, 44, 120, 160, "#6d4327", 12) + CLOCK(160, 116, 50, 4, 35, 1) + `<circle cx="160" cy="190" r="9" fill="#e6c15a"/>`,
+  e8shop: BG("#cdbb98", "#7b5a3a", 176) + [[50, 50, 9, 0], [110, 44, 1, 20], [264, 54, 7, 10]].map(c => CLOCK(c[0], c[1], 24, c[2], c[3])).join("") + MAN(110, 134, 1, {hair: "#eee", shirt: "#4d6b8a", beard: "#eee"}) + MAN(218, 138, .9, {hair: "#1d1410", shirt: "#d9822b"}) + TX(110, 234, "Ana", 13) + TX(218, 234, "Rachid", 13),
+  e8nabil: WALLP("#1f6b52") + R(0, 190, 320, 50, "#7a2c3b") + MAN(104, 134, 1, {hair: "#241812", shirt: "#e8e8e8"}) + MAN(214, 134, 1, {hair: "#3a1f16", long: 1, shirt: "#c2557a"}) + TX(104, 234, "Nabil", 13) + TX(214, 234, "Houria", 13),
+  e8ad: WALLP("#1f6b52") + R(100, 28, 120, 168, "#6d4327", 12) + CLOCK(160, 102, 50, 4, 35, 1) + `<circle cx="160" cy="180" r="9" fill="#e6c15a"/>` + R(0, 204, 320, 36, "#fff") + TX(160, 228, "Magana 1920, 90 000 DH", 17, "#222")
+});
+EPS.push({
+  title: "L magana", owner: "L7aj Brahim", day: "Sebt 13 juin", bat: 26, intro: "Tilifoun 9dim, m3a wa7ed l kaghet: '3afak, b chwiya. Hada kayskhen.' Moul taxi ma bqach kayt3ejjeb.", wid: "50 3am w howa kaysle7 l mwagen. Chi wa7d beddel lih l aghla wa7da f l7anout.",
+  nots: [["Houria bnti", "Bba, tzaditi f 1954 w mazal ma bghitich tgles! 72 3am w 7al l7anout?"], ["Nabil wld khouya", "3mmi, l9iti l magana wla mazal?"]],
+  pin: "1954", pinTip: "L 3am li tzadit fih.", unread: ["houria", "nabil"], pass: ["lwe9t", "l we9t", "we9t", "lwa9t", "l wa9t", "wa9t", "lwe9te", "loue9t", "lwakt", "l wakt", "wakt"], passTip: "Ghalat. L 7aja l wa7ida li ma katwe9fch. Galha bba, llah yrehmo. Sme3 t tasjil.",
+  people: {houria: {n: "Houria bnti", c: "#c2557a"}, rachid: {n: "Rachid (kayt3ellem)", c: "#d9822b"}, nabil: {n: "Nabil wld khouya", c: "#2f8f6b"}, abdou: {n: "Si Abdou (3ti9at)", c: "#a3632b"}, fikra: {n: "Moul l Fikra", c: "#222"}, x: X("L7aj Brahim")},
+  chats: {
+    houria: [["d", "L 7ed 7 juin"], [0, "Bba, l 3cha 3nd Nabil kan zwin. Walakin dak l papier peint dyalo... 3inini tle3ti b dawkha", "22:00"], [1, "B7al chi loubia mrebb3a.", "22:20"], ["d", "Lyoum, 13 juin"], [0, "Bba, l magana machi hiya kolchi. Kol chwiya.", "11:00"], [1, "Hiya li kant kat3ref bba.", "11:30"]],
+    rachid: [["d", "Tlat 9 juin"], [0, "M3ellem, ghadi nmchi l Rabat 3nd khti 7ta l l jem3a. Sarout l7anout 7ttito 3ndek f l mjer.", "08:00"], [1, "Tri9 slama a wldi.", "08:40"], ["d", "L jem3a 12 juin"], [0, "M3ellem!! L kbira li f l 7it... FIN L KESRA dyal z zaj?", "16:10"], [1, "Ana dayer n ndader. Ma fhemtch.", "16:15"], [0, "Z zaj n9i! Hadi machi hiya! Hadi jdida w msbougha!", "16:15"]],
+    nabil: [["d", "L arb3 10 juin"], [0, "3mmi, rje3t lik l magana l kbira. Msse7tha w dert liha z zit kif bghiti.", "18:00"], [1, "Baraka allahou fik a wldi. Rje3tiha dghya.", "18:30"], ["d", "Lkhmis 11 juin"], [0, "3mmi, ila chi nhar bghiti tbi3 l7anout, ana hna.", "21:00"], [1, "L7anout ma kaytba3ch. B7al l 3omor.", "21:30"]],
+    abdou: [["d", "Lkhmis 11 juin"], [0, "A l7aj, chft wa7d l i3lan f internet. Magana b7al dyalek b debt. 90 000 DH!", "19:00"], [1, "Mosta7il. Kaynin ghir jouj f l Meghrib. L khra 7er9at f 1961.", "19:20"], [0, "Aywa hahiya t tswira. Ana b3da ma chrit walo.", "19:22"]],
+    fikra: [["d", "L 7ed 31 mai"], [0, "Slam a l7aj. 3ndi zbon l l magana l kbira. Bi3a TARIKHIYA. Fikra fabor, natija b nos.", "12:00"], [1, "Chkon 3tak n nmra?", "14:00"], [0, "L 3a2ila kat7ebbek a l7aj.", "14:01"], [1, "La. Beslama.", "17:00"], [0, "Ma fiha bas. Ghadi nsewwel chi wa7d sgher.", "17:01"]]
+  },
+  photos: [["e8clock", "L kbira, b l kesra dyalha", "Tnin 1 juin, 10:00"], ["e8shop", "Ana w Rachid f l7anout", "L jem3a 5 juin, 17:00"], ["e8nabil", "L 3cha 3nd Nabil", "L 7ed 7 juin, 21:00"]],
+  calls: [["Houria bnti", "12 d9i9a", "Lyoum, 11:40"], ["Si Abdou (3ti9at)", "6 d9aye9", "Lkhmis, 19:30"], ["Nabil wld khouya", "Ma jawbch (5)", "L jem3a, 17:00"], ["T t9wima (118)", "1 d9i9a", "Kol nhar, 08:00"]],
+  notes: [{id: "work", t: "Mwagen li 3ndi", d: "juin", b: "- Lalla Fatna: réveil. Ta7 mn l balcon. Galt '9ett'.\n- Si l Moudir: magana kat9eddem 5 d9aye9. Ma ghadich ngoulha lih.\n- Wa7d weld: Apple Watch. Golt lih hadi machi magana, hadi tilifoun sghir."},
+    {id: "lock", t: "L kbira", d: "12 juin", lock: "Password: l 7aja l wa7ida li ma katwe9fch", b: "Bba chraha f 1920 w... la, jeddi. Jeddi chraha. We9fat f lila li mat fiha bba, 9bel l fjer, w ma 3merha dart mn be3d. Ma bghitch nsle7ha.\n\nTsewwertha nhar tnin. S sa3a li we9fat fiha hiya l code dyal l Coffre: 4 d ar9am, tbda b 0.\n\nL magana li f l 7it daba n9iya. L i3lan li sift Si Abdou rah f l Coffre."}],
+  voices: [{id: "father", t: "Tasjil 9dim dyal bba (cassette)", d: "7ettato Houria f tilifoun", lines: ["(sout dyal cassette) Sme3 a Brahim a wldi.", "L magana katwe9ef. L 9elb kaywe9ef. L tram kaywe9ef.", "7aja wa7da ma katwe9fch: l we9t.", "...", "W l khala dyalek melli kathder."]}, {id: "rachid", t: "Rachid mn Rabat", d: "L arb3 10 juin, 13:00", lines: ["M3ellem, slam! Khti katsellem 3lik.", "Rabat zwina, walakin l mwagen dyalhom kolhom kay2ekhkhro.", "Ma tnsach: nhar tlat f l3chiya Nabil ja ydi l kbira bach yms7ha.", "3tito s semma? Dik l magana t9ila."]}],
+  vault: {code: "0435", tip: "Ghalat. Chouf t tswira dyal l kbira: l 3e9reb s sghir w l kbir. 9bel l fjer.", img: "e8ad", cap: "L i3lan li l9a Si Abdou", day: "Lkhmis 11 juin, 19:22", voice: {id: "secret", t: "L li 3ndo l we9t", d: "Lyoum, 13 juin, 12:00", lines: ["Slam a wldi. Wla a bnti. Ana Brahim.", "Ana kan3ref nsle7 ay magana. L 3a2ila, la.", "Chi wa7d sewwer l magana dyali f dar. L magana ma kathderch. L 7it li mouraha kayhder.", "3inini ma bqawch. 3tini dyalek."]}},
+  events: Object.assign({
+    h1: {when: ["chats2"], th: "houria", say: ["Bba, nta online f had l we9t? Wach klitiha d dwa?"], opts: [
+      ["L7aj khella tilifoun f taxi. Kolchi bikhir.", ["Ya latif, 3awed? L 3am li fat khellah f tellaja.", "Chokran. Goul lih yakol."], "care"], ["Klito.", ["Bba kaygoul 'klitha' w kaykdeb. Nta machi bba, walakin kat kdeb b7alo."], null]]},
+    f1: {when: ["note", "c:fikra"], th: "fikra", say: ["Mazal ma bghiti tfhem a l7aj. L 7aja li ma kat3tihach, katmchi bo7dha."], opts: [
+      ["Ana machi l7aj. W ana kan9ra kolchi.", ["...", "3awed nta. Chkon nta?"], "seen"], ["Chno smitek?", ["Ma mohimch. L mohim l fikra."], null]]}
+  }, chain({img: "e8ad", hi: ["Slam. Brahim.", "Kan ktb b seb3 wa7d. Sber m3aya. Chefti l i3lan?"], q1: "Chkon khda l magana dyali?",
+    who: [["Rachid, li kayt3ellem", ["Rachid kan f Rabat. W howa li ntabeh l z zaj. Weld n9i."]], ["Si Abdou, moul l 3ti9at", ["Ila khdaha, 3lach ghadi yweri liya l i3lan? Abdou mezyan, ghir l asar dyalo khaybin."]], ["Nabil, wld khouya", ["La 7awla...", "Kemmel a wldi."], 1], ["Houria", ["Houria bghatni nsedd l7anout. Walakin ma tsre9 7ta tomn."]]],
+    q2: "Nabil ghir msse7ha w rje3ha. Kifach mt2ekked?", why: [["Khdaha tlat w rje3ha l arb3", ["Hadchi golto lih ana. L mse7 kaykhod nhar."]], ["Bgha ychri l7anout", ["Kolchi bgha ychri l7anout. 7ta l banka."]], ["L 7it khder b l mrebb3at sfer: dak papier peint dyalo", ["'B7al loubia mrebb3a'. Ana li golt hadi.", "Ana kont gales 9ddam dak l 7it, w kan3echcha m3ah.", "3ref bo7do w bka. Gal: 'Wa7d f tilifoun gal liya: l7aj ghadi ymout w l magana tmchi l l 7okouma. Fikra fabor.'"], 1]],
+    q3: ["L i3lan mazal ma tba3ch. L magana f daro.", "72 3am w ma 3reftch: chno kaydar?"],
+    fin: [["Khellih y3awnek tsle7 l kbira", ["Nsle7ha? Hadi 40 3am w ana khayf nsle7ha..."], "fix"], ["Khod l magana, w sedd m3ah l bab", ["L bab. Hadi sahla. L fet7 li s3ib."], "close"], ["Bi3ha nta, w 9esmo t tmen", ["Nbi3 bba?", "...Wla nkhellih ymchi, meskin."], "sell"]]})),
+  endings: {
+    fix: ["04:36", ["Nabil ja kol nhar m3a 6. Hezz l visse b yedd, w l lampe b yedd.", "F l youm t tani 3achar, l kbira dart: tik. Mn be3d: tak. L7aj khrej berra, bach ma ychoufo 7ta wa7d.", "L kesra dyal z zaj khellawha. Kol 7aja khassha tfekker."]],
+    close: ["L bab", ["L magana rje3at l blastha. We9fa, 04:35.", "Nabil kay7et kol chher khobza sekhouna 9ddam l bab. L7aj kayakolha, w ma kaygoul walo.", "F l chher sabe3, khella l bab mftou7. Gal: 'Ghir l hwa.'"]],
+    sell: ["90 000 DH", ["Mt7ef chra l kbira. Daba kol nhar 200 derri kaychoufha, w l kesra 7ta hiya.", "Nabil khelles l krediyat. L7aj chra n ndader.", "Awwel 7aja chaf bihom mezyan: tswira dyal bbah. Kan kayde7ek."]]
+  },
+  lines: {care: "Houria siftat lik: 'Kla. Chokran.' Bo7dha hadi b 90 000 DH.", seen: "Moul l Fikra beddel tilifoun f nefs lila. Awwel merra kaykhaf."},
+  teaser: ["Moul l Fikra kaywessel l 9lob li fihom chi thqob.", "Sebt li jay: 12 mra, kaghet wa7ed, w l flous ma kaynch."],
+  h: {note: "Sme3 l cassette f Tasjilat. Bba dyal l7aj galha b lsano. 'Ma katwe9fch'.", vault: "Tswira dyal l kbira. L 3e9reb s sghir bin 4 w 5, l kbir 3la 7. 9bel l fjer: tbda b 0.", who: "Rachid kan f Rabat. Chkon hezz l magana bach 'ymse7ha'?", why: "Chouf l 7it mora l magana f l i3lan. Mn be3d chouf t tswira dyal l 3cha."}
+});
+
+// EPISODE 9: Daret
+const BAG = (x, y, f, star) => `<g transform="translate(${x} ${y})"><path d="M-14-20c0-22 28-22 28 0" fill="none" stroke="#3a2418" stroke-width="4"/><path d="M-24-20h48l5 44h-58z" fill="${f}"/>${star ? `<path d="M0-13l4.500 9.500 10.500 1.400-7.700 7.200 2 10.400L0 10.500-9.300 15.500l2-10.400-7.700-7.200 10.500-1.400z" fill="#fff"/>` : ""}</g>`;
+Object.assign(SCENES, {
+  e9girls: BG("#b9d6c8", "#a3632b", 196) + MAN(56, 124, .95, {hair: "#1d1410", long: 1, shirt: "#345c8a"}) + MAN(160, 118, 1.05, {hair: "#3a1f16", long: 1, shirt: "#8b3f66"}) + MAN(264, 124, .95, {hair: "#6b3a1c", long: 1, shirt: "#3b7f5c"}) + BAG(56, 188, "#2f7fc4") + BAG(160, 188, "#e8792b", 1) + BAG(264, 188, "#e8792b") + TX(56, 234, "Naima", 13) + TX(160, 234, "Ana", 13) + TX(264, 234, "Samira", 13),
+  e9list: PAPER("DARET JUIN", ["12 mra, kol wa7da 800 DH", "Juin: Naima (3emaliya)", "Juillet: Samira", "Août: Hajja Rkia", "Septembre: ana", "Li t2ekhkhrat: 3tayha atay"]),
+  e9slip: PAPER("TA7WIL SARI3", ["Tnin 22 juin, 14:05", "Mablagh: 9 600 DH", "L: M. B.", "Agence: 7da 9ahwat derb", "Mn: (mmsou7)", "Chokran 3la ziyara"], `<path d="M100 164l90-6" stroke="#33302a" stroke-width="9" opacity=".7"/>`),
+  e9cam: BG("#5b666d", "#363f45", 196) + SIGN(30, 30, 170, "TA7WIL SARI3", "#6a5a1c", 15) + R(20, 118, 130, 86, "#46525a") + R(30, 76, 110, 42, "#8fb2bd") + MAN(222, 108, 1.2, {hair: "#3a1f16", long: 1, shirt: "#8b3f66", back: 1}) + `<ellipse cx="222" cy="106" rx="27" ry="32" fill="#3a1f16"/>` + BAG(268, 176, "#e8792b", 1) + CAMO("AGENCE CAM 3", "22-06  14:05")
+});
+EPS.push({
+  title: "Daret", owner: "Ghizlane", day: "Sebt 27 juin", bat: 25, intro: "Moul taxi khella tilifoun yresonni. Gal: 'Hadi b7al ila khayfa mn jawab.' W sket.", wid: "12 mra dayrin daret. L flous dyal had chher ghabro mn 3nd Ghizlane.",
+  nots: [["Lina bnti", "Mama ma tnsaych: 3id miladi 5 juillet!!! 5 JUILLET. Bghit gâteau b l frez."], ["Naima", "Ghizlane, l 3emaliya nhar tlat. Khassni l flous. 3afak."]],
+  pin: "0507", pinTip: "3id milad bnti: nhar w ch-har.", unread: ["group", "naima"], pass: ["wazira", "l wazira", "lwazira", "l ouazira", "wazira dyal l maliya", "louazira"], passTip: "Ghalat. Kifach kay3ayto liya l bnat f l group? 7it ana li kan7seb.",
+  people: {group: {n: "Daret l Bnat", c: "#c2557a"}, naima: {n: "Naima", c: "#345c8a"}, samira: {n: "Samira", c: "#3b7f5c"}, hicham: {n: "Hicham rajli", c: "#4d6b8a"}, fikra: {n: "Moul l Fikra", c: "#222"}, x: X("Ghizlane")},
+  chats: {
+    group: [["d", "L 7ed 21 juin"], [1, "Bnat, 12 mn 12 khelso. 800 DH l wa7da. Chokran!", "18:00"], ["Samira", "T7iya l L WAZIRA dyal l maliya!", "18:02"], ["Hajja Rkia", "L wazira dyalna ma katghletch f ryal", "18:05"], [1, "Hhhh. L flous 3ndi f l 3olba dyal l 7elwa.", "18:06"], ["d", "Lkhmis 25 juin"], [1, "Bnat... l 3olba khawya. Chi wa7d dkhel l d dar.", "20:00"], ["Hajja Rkia", "YA LATIF", "20:01"], ["Samira", "Kifach dkhel? L bab?", "20:02"], [1, "Ma 3reft. L bab mezyan.", "20:20"], ["Naima", "...w l 3emaliya dyali?", "20:21"]],
+    naima: [["d", "Tnin 22 juin"], [0, "Ana f sbitar mn sba7, analyses. Ghadi nkhrej m3a 18:00. Ghizlane, bla bik ma kont ghadi ndir had l 3emaliya.", "13:30"], [1, "Ma tgoulich hakka. L flous lik.", "13:50"], ["d", "Lyoum, 27 juin"], [0, "Ma kanchekk f 7ta wa7da. Ghir khayfa.", "09:00"]],
+    samira: [["d", "Tnin 22 juin"], [0, "Fin nti? Dezt 3lik m3a 14:00 w ma kayn 7ed.", "14:20"], [1, "Kont kan3ess.", "16:00"], [0, "Kont 7ttit sac dyali 9ddam l bab w hezzit. B l mounasaba: nefs l sac dyalek walakin dyalek fih n njma, kan7sdek.", "16:02"], ["d", "Tlat 23 juin"], [0, "3lach ma katjawbich? Wach 3ndek chi mochkil?", "21:00"]],
+    hicham: [["d", "L jem3a 19 juin"], [0, "Ghizlane, l krediya dyal tonobil. L banka 3ayyet 3awed.", "10:00"], [1, "3aref. Ghadi nl9a 7el. Ma tgoul walo l Lina.", "10:10"], ["d", "Tnin 22 juin"], [0, "Ana f Agadir 7ta l l arb3, l khdma. Boussi Lina.", "07:00"], ["d", "Lkhmis 25 juin"], [0, "Kifach sera9?? L bab ma mkessrch! Khassna nmchiw l l boulis.", "21:00"], [1, "LA. Tsenna. Ma tmchi l 7ta blasa.", "21:01"]],
+    fikra: [["d", "Sebt 20 juin"], [0, "Slam lalla. Kan3ref chno 3ndek f l krediya. 3ndi fikra: 7etti ay mablagh, f 3 yam yrje3 doubl. Natija b nos.", "15:00"], [1, "W ila ma rje3ch?", "15:30"], [0, "3mer ma w9e3at. Ghadi tkoun rab7a TARIKHIYA.", "15:31"], ["d", "Lkhmis 25 juin"], [1, "3 yam. Fin l flous?", "09:00"], [1, "3afak. Machi dyali.", "09:30"], [1, "3AFAK", "12:00"]]
+  },
+  photos: [["e9girls", "L bnat m3a l sikan jdad", "Sebt 13 juin, 17:00"], ["e9list", "L we9a dyal daret", "L 7ed 21 juin, 18:10"], ["e9slip", "Kaghet l9ito f t tellaja (?)", "Tnin 22 juin, 14:30"]],
+  calls: [["Ra9m ma khddamch", "Ma jawbch (43)", "L jem3a, 23:50"], ["Naima", "Ma jawbtich (2)", "Lyoum, 09:05"], ["Hicham rajli", "22 d9i9a", "Lkhmis, 21:10"], ["L banka", "Ma jawbtich (6)", "L jem3a, 11:00"]],
+  notes: [{id: "rules", t: "9awanin dyal daret", d: "janvier", b: "1. L khlas nhar 21. Machi 22. A Samira.\n2. Li bghat dowra dyalha 9bel, tjib sabab. 'Soldes' machi sabab.\n3. Hajja Rkia dima 3ndha l 7e9."},
+    {id: "lock", t: "Ma n9derch ngoulha", d: "26 juin", lock: "Password: kifach kay3ayto liya l bnat f l group", b: "Kan3awd nefs l 7kaya l kolchi: chi wa7d dkhel l d dar. Kol merra kangoulha, kantye9ha chwiya.\n\nBghit chi wa7d y9ra kolchi w ygoul liya l ism. Bla ma y7chem mnni.\n\nTswira dyal l camera dyal l agence f l Coffre.\n\nL code: ch7al katjme3 daret kaml f chher."}],
+  voices: [{id: "lina", t: "Lina kat7seb", d: "L 7ed 21 juin, 17:30", lines: ["Mama, 3tini n3awnek n7seb!", "12 kaghet, kol wa7da fiha 800.", "800, 1 600, 2 400... mama, bezzaf!", "Mama, 3lach katbki? Ana 7sebt s7i7?"]}],
+  vault: {code: "9600", tip: "Ghalat. 12 mra, 800 DH l wa7da.", img: "e9cam", cap: "Camera dyal l agence d t ta7wil", day: "Tnin 22 juin, 14:05", voice: {id: "secret", t: "L li ma kay3refnich", d: "Lyoum, 27 juin, 10:00", lines: ["Slam. Ana Ghizlane.", "Kolchi kayghder y7et tilifoun f taxi. Ana wa7da jarti galt liya, li ma bghiti tgouliha l 7ta wa7d, tgouliha l berrani.", "Chouf t tswira. Chouf mezyan.", "W melli t3ref... ma tkounch 9asse7."]}},
+  events: Object.assign({
+    g1: {when: ["chats2"], th: "group", say: ["Samira: Ghizlane online! Chi khbar?"], opts: [
+      ["Ghadi t3erfo kolchi. 3tiwni chwiya d l we9t.", ["Hajja Rkia: Khodi we9tek a bnti.", "Samira: Hna m3ak a lwazira."], "time"], ["Chkon mnkom dkhel l d dar?", ["Hajja Rkia: ANA?? 3ndi 71 3am w rkabi mherrsin!"], "blame"]]},
+    n1: {when: ["note", "c:naima"], th: "naima", say: ["Ghizlane? L tbib gal n9dro n2ekhkhro 10 yam. Machi kter."], opts: [
+      ["10 yam. Fhemt.", ["Nti mezyana? Katktbi b7al ila machi nti."], "ten"], ["Ma tkhafich.", ["Ana khayfa 3lik kter mn 3la l flous."], null]]}
+  }, chain({img: "e9cam", hi: ["Slam. Ana Ghizlane.", "9riti kolchi?"], q1: "Goul l ism. Chkon khda flous dyal daret?",
+    who: [["Naima", ["Naima kant f sbitar 7ta l 18:00. W l flous kano dyalha."]], ["Samira", ["Samira 3ndha sac limouni, sa7. Walakin bla njma. Rje3 chouf."]], ["Hicham, rajlek", ["Hicham kan f Agadir."]], ["Nti, a Ghizlane", ["...", "Ma 7bestich 9bel ma tgoulha."], 1]],
+    q2: "Kifach 3refti?", why: [["Hedrti m3a Moul l Fikra", ["Bezzaf hedro m3ah. Machi kolchi sift lih."]], ["S sac limouni b n njma, 14:05, f l agence", ["W ana golt l Samira 'kont kan3ess'.", "Tnin sift l flous. Kaghet mktoub fih 'M. B.' Hadchi li 3ndi mnno. 7erfin.", "Kont bghit nrje3hom doubl, nkhelles l banka, w ma ychouf 7ta wa7d walo."], 1], ["Ma bghitich tmchi l l boulis", ["Bnadem kaykhaf mn l boulis 7ta bla ma ydir walo."]]],
+    q3: ["Daba kayn wa7d f d denya kay3ref. Ta7 chi 7aja mn 9elbi.", "L 3emaliya dyal Naima 9riba. Chno ndir?"],
+    fin: [["Goulha l l bnat kamlin, f nefs lila", ["12 wejh. Wakha. 12."], "tell"], ["Bi3 tonobil, 3tiha l Naima, mn be3d hder", ["Tonobil li 3la 9belha bda kolchi. 3ndek l 7e9."], "car"], ["Goulha l Naima bo7dha", ["Hiya lowla li khassha t3ref."], "naima"]]})),
+  endings: {
+    tell: ["12 wejh", ["Ghizlane galtha we9fa. Hajja Rkia we9fat 7ta hiya, wakha rkabiha.", "Galt: 'F 1989 ana 7ta ana dertha. 7ta wa7da ma sewwlatni.' W 7ettat l khatem dyalha f t tebla.", "Kol wa7da 7ettat chi 7aja. Naima dart l 3emaliya f we9tha. L wazira baqa wazira, walakin daba kay7sbo b jouj."]],
+    car: ["3la rejlin", ["Tonobil tba3at f nhar wa7d. Naima khdat l flous kamlin, w b9a chwiya l l banka.", "Hicham sket nhar. Mn be3d gal: 'Kont kanssoug bezzaf asslan.'", "Lina kat7sab belli kaymchiw 3la rejlihom 7it l jew zwin."]],
+    naima: ["Naima", ["Naima sme3at kolchi. Mn be3d sewwlat: 'Klitiy lyoum?'", "Mchaw b jouj 3nd l tbib, w b jouj 3nd l banka. L banka kant kter khel3a.", "F l group, Naima ktbat: 'L flous l9inahom.' Kant kedba. L aktar kedba n9iya f had l 9issa."]]
+  },
+  lines: {time: "F l group mazal msegla: 'Khodi we9tek a bnti.'", ten: "10 yam. Bezzaf d l 7wayj kaywe9e3o f 10 yam."},
+  teaser: ["M. B. Jouj d l 7rouf, awwel ghalta dyal Moul l Fikra.", "Sebt li jay, tilifoun te7t l korsi... dyal moul taxi bo7do."],
+  h: {note: "9ra l group Daret l Bnat nhar 21 juin. Samira kat3ayyet liha b wa7ed l la9ab.", vault: "12 mra x 800 DH. Lina bdat l 7sab f t tasjil.", who: "Jouj 3ndhom sac limouni. Chouf l ferq f Tsawer. W ma tkhafch mn l jawab.", why: "Chouf s sac f l camera, w chno galt Ghizlane l Samira nhar tnin."}
+});
+
+// EPISODE 10: Moul taxi
+const ODO = (n, t, sky, more = "") => `<rect width="320" height="240" fill="#1b2126"/><path d="M0 0h320v70H0z" fill="${sky}"/><path d="M0 70h320l-14 14H14z" fill="#0f1316"/><circle cx="84" cy="150" r="50" fill="#0c1013" stroke="#8a949b" stroke-width="4"/><path d="M84 150l-28 24" stroke="#e8472f" stroke-width="5" stroke-linecap="round"/>` + R(152, 114, 146, 44, "#0a0d0f", 6) + `<text x="225" y="146" text-anchor="middle" font-size="28" font-weight="700" fill="#ffd166" font-family="monospace">${n}</text>` + TX(225, 178, "KM", 13, "#a3b3bd") + TX(225, 212, t, 20, "#8fe0b0") + more;
+Object.assign(SCENES, {
+  e10car: BG("#f3c98a", "#6b6f73", 176) + `<circle cx="262" cy="46" r="20" fill="#fff1c4"/>` + CAR(160, 170, "#d6322b", "N° 14"),
+  e10jawad: BG("#a8c6b5", "#8a6a4a", 190) + MAN(104, 128, 1.1, {hair: "#8a8a8a", shirt: "#a3632b", beard: "#8a8a8a"}) + MAN(216, 130, 1.05, {hair: "#1d1410", shirt: "#345c8a"}) + TX(104, 234, "Ana", 13) + TX(216, 234, "Jawad", 13),
+  e10eve: ODO("214 380", "22:10", "#1b2440", `<circle cx="280" cy="26" r="12" fill="#f3ecc8"/>`),
+  e10morn: ODO("214 427", "06:30", "#f0a878", `<circle cx="270" cy="56" r="16" fill="#fff1c4"/>`)
+});
+EPS.push({
+  title: "Moul taxi", owner: "Si Brik", day: "Sebt 11 juillet", bat: 29, intro: "Tle3ti l taxi. Te7t l korsi, tilifoun. Hezziti rassek: moul taxi kaychouf fik f l mraya. 'Hada dyali,' gal. 'Bda.'", wid: "Moul taxi kay3refk. W chi wa7d sre9 lih l carnet li fih kolchi.",
+  nots: [["Central Taxi", "Mabrouk! Taxi 14 kheddama m3ana mn 1998. 28 3am bla 7adita!"], ["Jawad", "3mmi Brik, l carnet? Wellah ma cheft walo."]],
+  pin: "1998", pinTip: "L 3am li bdat fih taxi 14.", unread: ["jawad", "mra"], pass: ["zina", "lalla zina", "zzina"], passTip: "Ghalat. L7biba dyali li b 4 d rwayd. Mrati katghir mnha.",
+  people: {mra: {n: "Moulat d dar", c: "#c2557a"}, jawad: {n: "Jawad (kayssoug f lil)", c: "#345c8a"}, nadia: {n: "Zbouna: l 3rosa", c: "#7a5cc9"}, anas: {n: "Anas, Tilifounat", c: "#3a7bd5"}, walid: {n: "Walid wldi (Lyon)", c: "#2f8f6b"}, x: X("Si Brik")},
+  chats: {
+    mra: [["d", "L arb3 8 juillet"], [0, "Ghslti Zina 3awed? 3 merrat f simana! Ana hadi 30 3am ma ghslti liya 7ta kass.", "19:00"], [1, "Zina kheddama. L kass gales.", "19:05"], [0, "N3ess f Zina had lila.", "19:06"], ["d", "L jem3a 10 juillet"], [0, "L carnet l khder ma kaynch f d dar. 9ellebt 7ta f l ferran.", "09:00"]],
+    jawad: [["d", "Lkhmis 9 juillet"], [0, "3mmi, ana mrid had lila. Skhana. Taxi ghadi tb9a 9ddam d dar, ma ghadich nkhdem.", "20:30"], [1, "Chafak llah a wldi. L carnet khellito f l boîte à gants, ma t9isoch.", "20:40"], [0, "Ma ghadi n9is walo. Rani f l frach.", "20:41"], ["d", "L jem3a 10 juillet"], [1, "Jawad, l carnet ma kaynch.", "06:40"], [0, "Chi wa7d kesser l bab?", "06:41"], [1, "La. L bab msdoud b s sarout.", "06:45"]],
+    nadia: [["d", "Tlat 31 mars"], [0, "Si Brik, chokran. L berrani jawb. Kifach 3refti belli ghadi ychouf mezyan?", "20:00"], [1, "Kaytle3 kol sebt. Kayjme3 zbel li ma dyalouch mn l korsi. Li kaydir hadchi, kay9ra mezyan.", "20:10"], [0, "Ghadi ngoulha l li 3ndo chi mochkil.", "20:11"]],
+    anas: [["d", "L jem3a 20 mars"], [0, "3mmi Brik, tilifouni li khellit 3ndek... chkon li l9ah?", "18:00"], [1, "Zbon dyal sebt. Ma sewwelt smito. Ma goltha lik 7it ma sewweltini.", "18:20"], ["d", "Tnin 6 juillet"], [1, "Anas, 3ndi f l carnet 9 d les 9issas. F 8 kayn nefs l ism: Moul l Fikra. W daba 3ndi 7ta fin kayji ykhelles.", "21:00"], [0, "Ma tgoulha l 7ta wa7d 3mmi. 7ta wa7d.", "21:01"], [1, "Goltha ghir l Jawad.", "21:05"]],
+    walid: [["d", "L 7ed 5 juillet"], [0, "Bba, s sba7 dyal l 7ed. Dima 3ndek dik Peugeot?", "11:00"], [1, "Smitha Zina.", "11:10"], [0, "Sellem 3liha hhh. Ghadi nji f août.", "11:11"]]
+  },
+  photos: [["e10car", "Hiya. 28 3am.", "L arb3 8 juillet, 18:30"], ["e10jawad", "Ana w Jawad, n nhar lowel dyalo", "Tnin 1 juin, 08:00"], ["e10eve", "L compteur, melli kansali. Kol lila.", "Lkhmis 9 juillet, 22:10"]],
+  calls: [["Jawad", "Ma jawbch (4)", "L jem3a, 12:00"], ["Lalla Fatna", "58 d9i9a", "L jem3a, 17:00"], ["Lalla Fatna", "1 sa3a 20 d9i9a", "Lkhmis, 17:00"], ["Walid wldi", "Ma jawbch", "L 7ed, 12:00"]],
+  notes: [{id: "lost", t: "7wayj li nsaw f taxi", d: "2026", b: "- 14 mdall\n- 1 dent (dhab. 7ta wa7d ma rje3 3liha)\n- 1 djaja (7ayya)\n- 9 tilifounat. Hado ma tnsawch.\n- 1 merra, derri sghir. Rje3nah."},
+    {id: "lock", t: "L zbon dyal sebt", d: "10 juillet", lock: "Password: smiyat l 7biba dyali li b 4 d rwayd", b: "Ila katqra hadi, rak nta.\n\nKol sebt, nefs l blasa, nefs l we9t. Ma 3merni sewweltk 3la smitek. Nass kaykhelliw tilifounat dyalhom 7it ana golt lihom: 'Kayn wa7d kaychouf mezyan.'\n\nDaba dowri. L carnet tsre9 mn taxi f lil. Sewwert chi 7aja f sba7, 7attitha f l Coffre.\n\nL code: s sa3a li katetle3 fiha kol sebt. Goltha f t tasjil."}],
+  voices: [{id: "radio", t: "Kanhder m3a rassi f tri9", d: "Sebt 4 juillet, 19:10", lines: ["Aywa a Zina, sebt akhor.", "Zbon dyalna tle3 m3a s seb3a na9es rba3. Kif dima. L we9t dyalo b7al l magana dyal l7aj.", "S seb3a dyal l 3chiya, machi dyal sba7. F sba7 howa kay3ess, ban f wejho.", "Ma kayn 7ta tilifoun had sebt. Ban lih b7al ila khasso chi 7aja.", "A Zina... sout dyal l moteur dyalek ma 3jebnich."]}],
+  vault: {code: "1845", tip: "Ghalat. S seb3a dyal l 3chiya, na9es rba3. 4 d ar9am.", img: "e10morn", cap: "L compteur, f sba7", day: "L jem3a 10 juillet, 06:30", voice: {id: "secret", t: "Lik nta", d: "Lyoum, 11 juillet, 18:40", lines: ["Slam. Ana moul taxi. Ana hna 9ddamek, walakin 7chemt ngoulha b fommi.", "28 3am w ana kansme3 nass mn l mraya. Ma kanjawbch.", "L carnet fih smiyat bezzaf d nass li tye9o fiya. Ila ta7 f yedd khayba, ghadi yt2ediw.", "Jouj d s swaret: dyali w dyal wa7d akhor. 9aren l ar9am, a l zbon."]}},
+  events: Object.assign({
+    m1: {when: ["chats2"], th: "mra", say: ["Brik, l 3cha wajda. Wla ghadi tn3echcha m3a Zina?"], opts: [
+      ["Lalla, rajlek kaywesselni w yji.", ["Ah, nta l zbon dyal sebt! Kayhder 3lik kter mnni.", "Goul lih yjib l khobz."], "bread"], ["M3a Zina.", ["Ha howa. Kont 3arfa."], "zina"]]},
+    a0: {when: ["note", "c:anas"], th: "anas", say: ["3mmi Brik, l nass kolhom wajdin: Nadia, Kamal, Simo, l ostada, Soufiane, Lalla Fatna, l7aj, Ghizlane. Ila l9ina l carnet, n9dro nl9aw Moul l Fikra."], opts: [
+      ["Ana l zbon dyal sebt. 9rib.", ["NTA?!", "Khouya... chokran 3la mars. 3mri ma goltha lik."], "met"], ["Tsenna chwiya.", ["Wakha 3mmi."], null]]}
+  }, chain({img: "e10morn", hi: ["Slam. Brik. Kanktb lik mn tilifoun dyal mrati, w ana kanssoug.", "La ma tkhafch, 7mer. Chefti l compteur?"], q1: "Chkon sre9 l carnet?",
+    who: [["Anas", ["Anas ma 3ndoch s sarout. W howa lowel li khayf 3lih."]], ["Jawad, li kayssoug f lil", ["...3 7mer. Ana wa9ef.", "Kemmel."], 1], ["Moulat d dar", ["Hiya bghat t7re9 taxi kamla, machi ghir l carnet."]], ["Walid, wldek", ["Walid f Lyon. Ma jawebnich 7ta f tilifoun."]]],
+    q2: "Jawad kan mrid f l frach. 3ndek dalil?", why: [["L compteur zad 47 km f lila li gal taxi ma t7errkatch", ["214 380 f lil. 214 427 f sba7. Zina ma katkdebch.", "3ayyett lih daba. Bka. Kaykri, w mrato 7amla, w Moul l Fikra gal lih: 'Jib l carnet, nkhelles lik 3am dyal l kra.'", "Khellaso b nos. Kif dima."], 1], ["3ndo s sarout", ["Ana 7ta ana 3ndi. S sarout kay7ell l bab, machi l 7a9i9a."]], ["Howa li kan 3aref b l carnet", ["Anas 7ta howa kan 3aref. Khassni chi 7aja mn 9elb taxi."]]],
+    q3: ["Jawad gal liya fin wessel l carnet: 9ahwat derb. W khda m3ah chi 7aja: melli Moul l Fikra hbet mn taxi, ta7 lih tilifoun.", "Walakin 9bel: chno ndir m3a Jawad?"],
+    fin: [["Yb9a yssoug. 3tih s sarout 3awed", ["S sarout l tani? ...L tiqa b7al l frein. Ma kat3refha 7ta tkhdem."], "key"], ["Ywe9ef 7ta yrje3 l carnet b yeddo", ["3dl. L carnet, mn be3d l volant."], "stop"], ["Khellih y3awnna nched Moul l Fikra", ["Howa l wa7id li chaf wejho. Walakin f dlam."], "help"]]})),
+  endings: {
+    key: ["S sarout t tani", ["Brik 7ett s sarout f yedd Jawad. Ma gal walo. Jawad ssag dik lila b 40, f tri9 dyal 80.", "Melli tzad l weld, smawh Brik. Moulat d dar bkat: 'Daba 3ndi jouj li kay7ebbo Zina.'", "L carnet rje3. Na9sa mnno we9a wa7da."]],
+    stop: ["L carnet", ["Jawad ghber 5 yam. Mn be3d wsel m3a l carnet, w 3in ze9ra.", "Brik 3tah l volant bla ma ysewwel. F l boîte à gants 7ett lih zlafa d loubia.", "Na9sa mn l carnet we9a wa7da: dyalek nta."]],
+    help: ["9ahwat derb", ["Jawad we9ef 9ddam l 9ahwa 3 lyali. Ma chaf 7ta wa7d. Kolchi kan kaytferrej f l match.", "Gal: 'Sme3to kayde7ek mora l mraya. De7ka dyal wa7d kan3erfo kolna.'", "L carnet kan f zbel 9ddam l bab. Na9sa mnno we9a wa7da."]]
+  },
+  lines: {bread: "Brik nsa l khobz. Moulat d dar 3arfa belli goltiha lih.", met: "Anas 7ett f l7anout tswira khawya, m3a: 'L zbon dyal sebt'."},
+  teaser: ["Tilifoun li ta7 l Moul l Fikra rah f yedd Brik.", "Sebt li jay, l épisode lekher. Rak kat3erfo mn n nhar lowel."],
+  h: {note: "Moulat d dar katghir mn wa7da. 9ra l messages dyalha nhar l arb3.", vault: "Sme3 Si Brik f Tasjilat: s seb3a na9es rba3, f l 3chiya. 18 w chi 7aja.", who: "Jouj d s swaret. Wa7d 3nd Brik. Chkon kayssoug f lil?", why: "Chouf l compteur f Tsawer (22:10) w l compteur f l Coffre (06:30). W 9ra chno gal Jawad."}
+});
+
+// EPISODE 11: Moul l Fikra (the last one). The owner's name stays hidden until the player says it.
+Object.assign(SCENES, {
+  e11match: BG("#8cc3dc", "#4f9a4c", 130) + `<path d="M160 130v110M0 184h320" stroke="#fff" stroke-width="2" opacity=".7"/>` + R(104, 20, 112, 50, "#111", 5) + TX(160, 54, "4 - 0", 28, "#ffd166") + [[60, 150], [120, 172], [204, 156], [262, 178]].map((p, i) => MAN(p[0], p[1], .34, {hair: "#1d1410", shirt: i % 2 ? "#e8e8e8" : "#d6322b"})).join("") + R(0, 214, 320, 26, "#59636b"),
+  e11cafe: BG("#4a3329", "#38261f", 190) + R(112, 20, 96, 56, "#3f9b52", 3) + R(40, 150, 240, 12, "#7b5a3a") + [70, 130, 190, 250].map((x, i) => R(x - 9, 128, 18, 22, i == 3 ? "#38261f" : "#e8d6b8", 3)).join("") + TX(160, 112, "4 d l krasa, 3 d l kisan", 14, "#e8d6b8") + TX(160, 222, "Kif dima", 14, "#e8d6b8"),
+  e11bill: PAPER("L 7SAB", ["Moto: nos (jat)", "Dhab: nos (jat)", "Wasfa: nos (jat)", "Jnoun: walo", "Pronostic 4-0: mezyan", "Daret: kamla. M. B."]),
+  e11plan: PAPER("FIKRA, 2022", ["Smiya: TILIFOUNAT DERB", "7anout sghir, tasli7, coques", "Bla rasmal. Ghir l fikra.", "Werritha l: Si Lmfeddel", "Gal: 'Zwina. Fabor?'", "Moul l fikra: M. B."])
+});
+EPS.push({
+  title: "Moul l Fikra", owner: "???", day: "Sebt 25 juillet", bat: 24, intro: "Moul taxi ma dewwerch l compteur. 3tak tilifoun b yeddo. 'Hada dyalo. Chi wa7d f derb. Goul liya ghir l ism.'", wid: "Tilifoun dyal Moul l Fikra. Kolchi kayhder m3ah, 7ta wa7d ma kaygoul smito.",
+  nots: [["Zbon 6 (gants)", "Fin n nos dyali? Golti 50 50!"], ["Mama", "A wldi, l 3cha. W 7eyyed dik l ghemma mn wejhek."]],
+  pin: "5050", pinTip: "L 7sab dyali m3a kolchi: ch7al liya, ch7al lik.", unread: ["derb", "mama"], pass: ["tarikhi", "tarikhiya", "tari5i", "tarikhy", "l tarikhi", "tarikhi hhhh"], passTip: "Ghalat. L kelma li kangoul dima. Goltha f kol tilifoun 9riti.",
+  people: {derb: {n: "Derb FC", c: "#3a7bd5"}, mama: {n: "Mama", c: "#c2557a"}, z1: {n: "Zbon 1 (moto)", c: "#2f8f6b"}, z3: {n: "Zbon 3 (kouzina)", c: "#a3632b"}, boss: {n: "Si Lmfeddel (2022)", c: "#4d6b8a"}, z9: {n: "Zbouna 9 (daret)", c: "#8b3f66"}, x: {n: "Ra9m ma m3rofch", n2: "Moul l Fikra", c: "#555"}},
+  chats: {
+    derb: [["d", "Tlat 10 mars"], ["Hamza", "Ana f l 9ahwa, chaddin lblasa. Ajiw!", "21:30"], ["Ilyas", "Ma n9derch, 3ndi exam ghda. Rani f bit dyali kan7fed", "22:50"], [1, "(message m7i)", "22:51"], ["Hamza", "GOOOOOOOOOAL!!! F lkher d9i9a!!!", "23:41"], ["Karim", "ALLAAAAH", "23:41"], [1, "(message m7i)", "23:42"], ["d", "L jem3a 15 mai"], ["Hamza", "4-0. Bghit nebki.", "22:10"], [1, "(message m7i)", "22:12"], ["Hamza", "3lach katde7ek?", "22:13"], ["Soufiane", "Khelliweh. Ana li khserna b sbabi.", "22:20"], ["d", "Lkhmis 23 juillet"], ["Hamza", "Ghda kolna f l7anout dyal Anas. Kolchi, bla a3dar.", "20:00"], ["Ilyas", "Ana jay.", "20:02"], ["Karim", "W ana.", "20:03"], ["Soufiane", "Kaml l fer9a? Na9es wa7d ma jawebch.", "20:30"]],
+    mama: [["d", "L arb3 22 juillet"], [0, "Hamza sewwel 3lik. Gal belli ma bqitich katgles m3ahom.", "19:00"], [1, "3ndi chghel a mama.", "20:00"], [0, "Mn sghrek 3ndek l afkar. Bbak kan kaygoul: had l weld ghadi ybni chi 7aja.", "20:01"], [0, "Mazal ma fat walo a wldi.", "20:02"]],
+    z1: [["d", "L 7ed 8 mars"], [1, "S sarout m3elle9 f darkom. L khsara dyal l caisse, bbak ghadi yns3ha f simana. Fikra fabor, natija b nos.", "22:00"], [0, "W Anas?", "22:10"], [1, "Anas dki. Ghadi yl9a 7el.", "22:11"], ["d", "Lkhmis 12 mars"], [0, "Ghadi yddiweh l l boulis. Ma golti hadchi.", "02:00"], [0, "JAWEB", "02:30"], ["d", "Tnin 16 mars"], [0, "Ana 3aref chkon nta. Ma ghadi ngoulha l 7ta wa7d. Ghir 7bes.", "10:00"]],
+    z3: [["d", "Tlat 31 mars"], [0, "Dar Zitoun khelso. Walakin zbayen kaychekkiw mn 9ronfol.", "14:00"], [1, "Machi mochkili. L mohim l fikra.", "14:05"], ["d", "Tlat 7 avril"], [0, "Chef Kamal sewwelni 3lach. 7ta wa7d ma 3mro sewwelni 3lach. Nta, 3lach?", "23:00"]],
+    boss: [["d", "Lkhmis 3 novembre 2022"], [1, "Si Lmfeddel, hahiya l fikra dyal l7anout, kif hedrna. Bghit ghir nkhdem fih, w n nos mn l fa2ida.", "10:00"], [0, "Fikra zwina a wldi. Ghadi nfekker.", "10:30"], ["d", "Tnin 6 février 2023"], [1, "Si Lmfeddel, chft l7anout t7ell. TILIFOUNAT LMFEDDEL.", "09:00"], [0, "L afkar fabor a wldi. L flous li ghalya. Llah y3awnek.", "09:40"]],
+    z9: [["d", "L jem3a 26 juin"], [0, "3afak. Machi dyali. Kayna 3emaliya.", "08:00"], [0, "Ana mama. Wa7d nhar ghadi tkoun mmek f blasti.", "08:05"], ["d", "Sebt 4 juillet"], [1, "Kont ghadi nrje3hom.", "03:12"], [1, "(ma tsiftch)", "03:13"]]
+  },
+  photos: [["e11match", "Mn t tribune", "L jem3a 15 mai, 21:40"], ["e11cafe", "L blasa dyali m3ahom. Hadi 3 chhour.", "L 7ed 19 juillet, 22:00"], ["e11bill", "L 7sab", "L jem3a 10 juillet, 02:00"]],
+  calls: [["Mama", "Ma jawbtich (4)", "Lyoum, 13:00"], ["Hamza", "Ma jawbtich (9)", "L jem3a, 22:00"], ["Zbouna 9 (daret)", "Ma jawbtich (43)", "26 juin, 23:50"], ["Jawad taxi", "1 d9i9a", "9 juillet, 23:40"]],
+  notes: [{id: "ideas", t: "Afkar", d: "2019 7ta l 2026", b: "1. App li kat3ellem Darija l nass li berra\n2. Tilifounat Derb (KHDAHA)\n3. Derb FC b sponsor: mol l baguette\n4. L 7emmam b réservation\n5. Fikra fabor. Natija b nos.\n(Mn 5, ma ktebt walo)"},
+    {id: "lock", t: "Ila chi wa7d l9aha", d: "24 juillet", lock: "Password: l kelma li kangoul dima", b: "Ma ta7ch liya tilifoun. Khellito, b7alhom.\n\n9rit l carnet dyal moul taxi. 10 d nass, kol wa7d tye9 f wa7d berrani. Ana 3mri ma tye9t f 7ta wa7d mn 2022.\n\nF l Coffre kayna l 7aja li bdat kolchi.\n\nL code: d d9i9a li ghewwet fiha derb kaml, w ana kont kantsenna chi sarout ydor f chi 9fel."}],
+  voices: [{id: "crowd", t: "9ahwat derb", d: "Tlat 10 mars, 23:41", lines: ["(s sda3) GOOOAAAL!", "(sout dyal Hamza) Fin ghadi nta? L match ma salach!", "Ghir njawb 3la tilifoun a sat.", "Rje3! Hadi lila tarikhiya, nta li dima katgoulha!"]}, {id: "dad", t: "Bba, llah yrehmo", d: "2018", lines: ["L fikra b7al l khobz a wldi.", "Ila klitiha bo7dek, katyebs.", "Ila 9semtiha, kayb9a l khmir l ghda."]}],
+  vault: {code: "2341", tip: "Ghalat. L goal lekher, tlat 10 mars. Chouf l group Derb FC.", img: "e11plan", cap: "L wr9a lowla", day: "Lkhmis 3 novembre 2022", voice: {id: "secret", t: "L zbon dyal sebt", d: "Lyoum, 25 juillet, 17:00", lines: ["Slam. Nta li kan kayjawbni f tilifounat dyal nass.", "Sewweltini: 'Chkon nta?' W ana sewweltk nefs sou2al.", "10 d l épisodes w nta katgoul smiyat dyal nass khrin.", "Goul dyali. Ila galha chi wa7d, y9der nwe9ef."]}},
+  events: Object.assign({
+    mama1: {when: ["chats2"], th: "mama", say: ["Wldi? Jawebti. L7amdollah. L 3cha loubia, kif kat7ebb."], opts: [
+      ["Lalla, wldek f tri9 l d dar.", ["Chkon nta? Sadi9 dyalo? 3ndo sadi9?", "Aji 7ta nta. Loubia bezzaf."], "home"], ["Chno smiyat wldek a lalla?", ["Hhh. Ila nta sa7bo, rak 3arefha. W ila machi sa7bo, 3lach ghadi ngoulha?"], "name"]]},
+    z1b: {when: ["note", "c:z1"], th: "z1", say: ["Ana Ilyas. Moul taxi gal liya belli tilifoun 3ndek.", "Ana kont 3aref mn mars. Skett 7it kan sa7bna."], opts: [
+      ["Sokat dyalek khellas 8 d nass.", ["3aref. Ghda ghadi ngoulha 9ddam kolchi."], "ilyas"], ["Chkon howa?", ["La. Nta li khassek tgoulha. Chouf f l group: chkon li ma kaynch smito?"], null]]}
+  }, chain({img: "e11plan", hi: ["Slam.", "9riti kolchi. Daba nta 3arefni kter mn mama."], q1: "Goul smiti.",
+    who: [["Hamza", ["Hamza? Hamza kayghewwet f l 9ahwa, ma kaywechwechch. Smito rah f l group."]], ["Soufiane", ["Soufiane kan f terrain, w yeddih fihom s saboun dyali."]], ["Mourad", ["...", "3 snin ma sme3tha b had t tari9a. Bla 'fikra'. Ghir Mourad."], 1], ["Si Lmfeddel", ["Hadak khda fikra wa7da. Ana 3tit 9."]]],
+    q2: "Chno fde7ni?", why: [["L 7sab b nos", ["Bezzaf kay9esmo b nos. Hadi machi ana."]], ["'Tarikhi', f kol tilifoun. W l pronostic 4-0 b debt.", ["Tarikhi. Hhh. Bba kan kaygoulha f kol match.", "W nta sme3tiha mn l épisode lowel, melli golt 'had l match tarikhi'.", "M. B. Mourad Bennis. Moul l fikra. Li khdawha lih fabor."], 1], ["Kont f t tribune", ["300 wa7d kano f t tribune."]]],
+    q3: ["Ghda kolhom f l7anout dyal Anas. Kaytsennawni, w ma 3arfinch belli ana.", "3ndi 23 000 DH baqin, w fikra wa7da: nhreb. 3tini fikra nta. Fabor."],
+    fin: [["Dkhol, w 7et l flous f t tebla", ["B rejliya. 9ddam 10 d l wjouh."], "table"], ["Sir l l boulis bo7dek, lyoum", ["9bel ma ychedd 7ta wa7d f yeddi. Wakha."], "police"], ["Rje3 kol 7aja w 7kiha f derb, bla smiya", ["Bla smiya... Kif bdit."], "quiet"], ["Ktb l épisode dyalek, nta", ["Chno?", "...Hadi fikra zwina. TARI... la. Ghir zwina."], "write"]]})),
+  endings: {
+    table: ["L korsi rab3", ["Mourad dkhel. Tilifounat Batata kant 3amra. 7ett l flous, w gal smito bo7do.", "Lalla Fatna sewwlato: 'Chno klit l ghda?' Gal: 'Walo.' Galt: 'Hada ma kaykdebch.' W 3tato khobza.", "Khelles b l khdma, 14 chher. F l 9ahwa, mn 3awed kaynin 4 d l kisan."]],
+    police: ["Smiya kamla", ["F l wr9a rasmiya ktb: Mourad Bennis. Awwel merra ma tkhebba mora 'fikra'.", "L 7okm kan khfif: 9 d nass kano f l mahkama, w 6 gallo 'smo7na lih'. Batata n3es 7ta temma.", "Si Lmfeddel ja 7ta howa. M3ah wr9a dyal 2022, w n nos."]],
+    quiet: ["9 d les zerfan", ["Kol wa7d l9a zerf te7t l bab. Fih l flous, w wa7ed l kaghet: 'Sme7 liya.' Bla smiya.", "Kolchi 3ref. 7ta wa7d ma gal walo. Derb kay3ref kifach yskt melli khass.", "Nhar l 7ed, Hamza 3ayyet lih: 'Blastek khawya a sat.' W Mourad mcha."]],
+    write: ["Tilifoun", ["Mourad bqa f s sba7 kayktb: 10 d nass, 10 d tilifounat, taxi wa7da. W 7ett smito f lkher, machi f lowel.", "Werraha l kol wa7d fihom 9bel. Bla khayf. N nos dyal l fa2ida mcha lihom.", "Smaha: 'Tilifoun li l9iti'. Rak kont katl3ebha."]]
+  },
+  lines: {home: "Mama dyal Mourad 7ettat 3 d tbasel. Bqa wa7d kaytsennak.", ilyas: "Ilyas hder lowel. Yeddih kano kayrje3do, walakin hder."},
+  teaser: ["Sebt mn be3d. Tle3ti l taxi. Te7t l korsi: walo.", "Hbetti. Taxi mchat. 9ellebti f jibek.", "Fin tilifounek?"],
+  h: {note: "Kelma wa7da kan7et f kol 7dit: 'bi3a ...', 'rab7a ...', 'lila ...'. Sme3 9ahwat derb f Tasjilat.", vault: "F l group Derb FC, tlat 10 mars: m3a chmen sa3a gal Hamza GOAL? Hiya nefs l code dyal l épisode 1.", who: "F Derb FC kolchi kaykteb b smito: Hamza, Ilyas, Karim, Soufiane. Chkon na9es? Tfekker l épisode 1 w 6.", why: "Chno l kelma li kan kaygoulha Mourad f l épisode 1? W chkon rbe7 f l pronostic?"}
+});
+
+const KEY = "tilifoun-2", $ = s => document.querySelector(s);
+const fresh = () => ({open: 0, seen: {}, log: {}, ask: {}, un: {}, fired: {}, flag: {}, q: [], note: 0, vault: 0, hints: 0, wrong: 0, end: "", n: 0});
+let G = {cur: -1, eps: {}, done: {}, mute: 0}, S = fresh(), E = null, PEOPLE, CHATS, PHOTOS, NOTES, VOICES, EVENTS;
+try { const o = JSON.parse(localStorage[KEY] || "null"), old = JSON.parse(localStorage["tilifoun-1"] || "null"); if (o && o.eps && o.done) G = Object.assign(G, o); else if (old && old.seen && old.q) { G.eps[0] = old; if (old.end) G.done[0] = 1; } } catch (e) {}
+const save = () => { if (E) G.eps[G.cur] = S; try { localStorage[KEY] = JSON.stringify(G); } catch (e) {} };
+function load(n) { clearTimeout(busy); busy = 0; $("#ban").classList.remove("on"); G.cur = n; E = EPS[n] || null; if (!E) return; S = Object.assign(fresh(), G.eps[n]); PEOPLE = E.people; CHATS = E.chats; PHOTOS = E.photos; NOTES = E.notes; VOICES = E.voices; EVENTS = E.events; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let V = ["menu"], code = "", tip = "", busy = 0, playing = 0, banTo = "";
+const clock = () => { const m = 20 * 60 + 47 + S.n; return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const power = () => S.end || Object.values(S.ask).includes("a4") ? 1 : Math.max(2, (E ? E.bat || 23 : 23) - Object.keys(S.seen).length);
+/* sound: small beeps and a "voice" made in code */
+let AC; const tone = (f, at, d, v = .05, type = "sine") => { if (G.mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} };
+const ding = () => { tone(880, 0, .16); tone(1175, .11, .25); }, tick = () => tone(520, 0, .06, .03), no = () => { tone(160, 0, .22, .08, "square"); if (navigator.vibrate && !G.mute) navigator.vibrate(90); };
+const babble = s => { for (let i = 0; i < Math.min(14, s.length / 4); i++) tone(130 + (s.charCodeAt(i * 3 % s.length) % 9) * 11, i * .12, .11, .035, "triangle"); };
+
+const BACK = `<button class="bk" data-do="back" aria-label="Rje3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+const top_ = t => `<div class="top">${BACK}<h1>${esc(t)}</h1></div>`;
+const CRACK = `<svg class="crack" viewBox="0 0 150 150" fill="none" stroke="#fff" aria-hidden="true"><path d="M150 38 112 46 88 30 60 40M112 46 104 84 122 118M104 84 70 96M88 30 92 0M122 118 150 126"/></svg>`;
+const APPS = [["chats", "Messages", "#2a9d6f", "M4 5h16v11H9l-5 4z"], ["photos", "Tsawer", "#c4557b", "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"], ["notes", "Notes", "#c98a1b", "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"], ["voices", "Tasjilat", "#7a5cc9", "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"], ["calls", "Appels", "#3a7bd5", "M6 3h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L16 12.500l5 1.500v4c0 1-1 2-2 2A16 16 0 0 1 4 5c0-1 1-2 2-2z"], ["vault", "Coffre", "#59636b", "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"], ["help", "Mosa3ada", "#b5483a", "M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.01"]];
+const msgs = t => (CHATS[t] || []).concat((S.log[t] || []).length && CHATS[t] ? [["d", "Daba"]] : [], S.log[t] || []);
+const textOf = m => m[1].startsWith("img:") ? "Tswira" : m[1];
+const lastOf = t => { const a = msgs(t).filter(m => m[0] !== "d"); return a[a.length - 1]; };
+const unread = t => (S.un[t] || 0) + (!S.seen["c:" + t] && E.unread.includes(t) ? 1 : 0);
+const threads = () => [...Object.keys(S.log).filter(t => !CHATS[t]), ...Object.keys(CHATS)].sort((a, b) => (S.un[b] || 0) - (S.un[a] || 0));
+const pad = b => `<div class="dots" id="dots" role="status" aria-label="${code.length} mn 4">${[0, 1, 2, 3].map(i => `<i class="${i < code.length ? "on" : ""}"></i>`).join("")}</div><p class="tip" role="alert">${esc(tip)}</p><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-do="key" data-v="${n}">${n}</button>`).join("")}<button class="t" data-do="${b}">Rje3</button><button data-do="key" data-v="0">0</button><button class="t" data-do="del">M7i</button></div>`;
+const voice = v => `<div class="voc"><button class="h" data-do="play" data-id="${v.id}"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span><span><b>${esc(v.t)}</b><small>${esc(v.d)}</small></span></button><div class="lines" id="l-${v.id}" aria-live="polite">${S.seen["v:" + v.id] ? v.lines.map(l => `<p>${esc(l)}</p>`).join("") : ""}</div></div>`;
+
+const VIEW = {
+  lock: () => `<div class="lock wall" style="position:relative">${CRACK}<div class="clock">${clock()}</div><p class="date">${E.day}</p>
+    <div class="nots">${E.nots.map(x => `<div class="not"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join("")}</div>
+    <p class="in" style="margin:22px 0;max-width:310px;color:#dfe8ec">${esc(E.intro)}</p><button class="cta" data-do="pin">7ell tilifoun</button><button class="cta ghost" data-do="menu">Les épisodes</button></div>`,
+  pin: () => `<div class="lock wall"><h1 style="font-size:21px">Dkhel l code</h1>${pad("tolock")}<button class="date" data-do="forgot" style="padding:12px;text-decoration:underline">Nsiti l code?</button></div>`,
+  home: () => { const u = threads().reduce((a, t) => a + unread(t), 0); return `<div class="wall" style="flex:1;display:flex;flex-direction:column;position:relative">${CRACK}<div class="apps">${APPS.map(a => `<button class="app" data-do="go" data-v="${a[0]}"><span class="ic" style="background:${a[2]}"><svg viewBox="0 0 24 24"><path d="${a[3]}"/></svg></span>${a[1]}${a[0] === "chats" && u ? `<span class="bad" aria-label="${u} jdad">${u}</span>` : ""}</button>`).join("")}</div>
+    <div class="wid"><b>Tilifoun dyal ${esc(E.owner)}</b><p>${S.vault ? "Chouf l Coffre mezyan, w tsenna chi message." : S.note ? "Khassek l code dyal l Coffre." : esc(E.wid)}</p></div></div>`; },
+  chats: () => top_("Messages") + threads().map(t => { const p = PEOPLE[t], l = lastOf(t), n = unread(t); return `<button class="row" data-do="chat" data-v="${t}"><span class="av" style="background:${p.c}">${CHATS[t] ? p.n[0] : S.fired.a2 && p.n2 ? p.n2[0] : "?"}</span><span><b>${esc(who(t))}</b><small>${l ? esc(textOf(l)) : ""}</small></span>${n ? `<span class="new">${n}</span>` : `<time>${l ? l[2] : ""}</time>`}</button>`; }).join(""),
+  chat: t => { const a = S.ask[t], e = a && EVENTS[a], wait = S.q.some(x => x.th === t); return top_(who(t)) + `<div class="chat">${msgs(t).map(m => m[0] === "d" ? `<p class="day">${esc(m[1])}</p>` : `<div class="m ${m[0] === 1 ? "me" : ""}">${typeof m[0] === "string" ? `<b>${esc(m[0])}</b>` : ""}${m[1].startsWith("img:") ? `<button data-do="photo" data-v="${m[1].slice(4)}" aria-label="7ell t tswira">${PIC(m[1].slice(4))}</button>` : esc(m[1])}<small>${m[2]}</small></div>`).join("")}</div>${wait ? `<p class="typ">kaykteb...</p>` : ""}${e && !wait ? `<div class="opts"><p>Jaweb:</p>${e.opts.map((o, i) => S.flag[a + i] ? "" : `<button data-do="say" data-v="${i}">${esc(o[0])}</button>`).join("")}</div>` : ""}`; },
+  photos: () => top_("Tsawer") + `<div class="gal">${PHOTOS.map(p => `<button data-do="photo" data-v="${p[0]}" aria-label="${esc(p[1])}">${PIC(p[0])}</button>`).join("")}</div>`,
+  photo: id => { const p = PHOTOS.find(x => x[0] === id) || (id === E.vault.img ? [id, E.vault.cap, E.vault.day] : [id, "Mn l messages", "Tswira"]); return top_(p[2]) + `<div class="ph">${PIC(id)}<p>${esc(p[1])}</p></div>`; },
+  notes: () => top_("Notes") + NOTES.map(n => `<button class="row" data-do="note" data-v="${n.id}"><span class="av" style="background:${n.lock ? "#59636b" : "#c98a1b"}">${n.lock && !S.note ? "?" : esc(n.t[0])}</span><span><b>${esc(n.t)}</b><small>${n.lock && !S.note ? "Msdouda b password" : esc(n.b.split("\n")[0])}</small></span><time>${n.d}</time></button>`).join(""),
+  note: id => { const n = NOTES.find(x => x.id === id); return top_(n.t) + (n.lock && !S.note ? `<form class="form" id="np"><label for="pw">${esc(n.lock)}</label><input id="pw" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="tip" role="alert">${esc(tip)}</p><button class="cta">7ell</button></form>` : `<p class="note">${esc(n.b)}</p>`); },
+  voices: () => top_("Tasjilat") + VOICES.map(voice).join(""),
+  calls: () => top_("Appels") + E.calls.map(c => `<div class="row"><span class="av" style="background:#3b4a56">${c[0][0]}</span><span><b>${esc(c[0])}</b><small class="${c[1].startsWith("Ma j") ? "red" : ""}">${esc(c[1])}</small></span><time>${c[2]}</time></div>`).join(""),
+  vault: () => S.vault ? top_("Coffre") + `<div class="ph" style="flex:none"><button data-do="photo" data-v="${E.vault.img}" aria-label="7ell t tswira">${PIC(E.vault.img)}</button></div>` + voice(E.vault.voice) : `<div class="lock"><h1 style="font-size:21px">Coffre</h1><p class="date">Code dyal 4 d ar9am</p>${pad("back")}</div>`,
+  help: () => top_("Mosa3ada") + `<div class="box">${tip ? `<p class="hint">${esc(tip)}</p>` : `<p>Ila 7selti, khod chi hint. Ma kat7eyyed lik walo.</p>`}<button class="cta" data-do="hint">3tini hint</button><button class="cta ghost" data-do="mute">Sout: ${G.mute ? "mtfi" : "khddam"}</button><button class="cta ghost" data-do="menu">Les épisodes</button><button class="cta ghost" data-do="reset">Bda had l épisode mn lowel</button></div>`,
+  end: () => { const e = E.endings[S.end], f = Object.keys(E.lines || {}).filter(k => S.flag[k]), all = [...Object.keys(CHATS).map(k => "c:" + k), ...VOICES.map(v => "v:" + v.id), ...PHOTOS.map(p => "p:" + p[0]), "p:" + E.vault.img], d = all.filter(k => S.seen[k]).length, more = EPS[G.cur + 1]; let i = 0; const D = () => `style="animation-delay:${(i++ * 1.1).toFixed(1)}s"`;
+    return `<div class="end"><p class="s">Épisode ${G.cur + 1}: ${esc(E.title)}</p><h1>${esc(e[0])}</h1>${e[1].map(x => `<p ${D()}>${esc(x)}</p>`).join("")}${f.map(k => `<p class="s" ${D()}>${esc(E.lines[k])}</p>`).join("")}<div class="x" ${D()}>${E.teaser.map(x => `<p style="animation:none">${esc(x)}</p>`).join("")}</div><div ${D()} class="s">Chefti ${d} mn ${all.length} d l 7wayj. Ghaltat: ${S.wrong}. Hints: ${S.hints}. Nihayat: ${Object.keys(E.endings).length}.</div>${more ? `<button class="cta" data-do="ep" data-v="${G.cur + 1}">Épisode ${G.cur + 2}: ${esc(more.title)}</button>` : ""}<button class="cta ghost" data-do="other">Khtar nihaya khra</button><button class="cta ghost" data-do="menu">Les épisodes</button></div>`; },
+  menu: () => `<div class="menu"><h1>Tilifoun</h1><p>Kol sebt, nefs taxi. Kol sebt, tilifoun msi te7t l korsi.</p>${EPS.map((x, n) => { const ok = !n || G.done[n - 1] || G.done[n], st = G.done[n] ? "Salito" : !ok ? "Msdoud" : G.eps[n] && G.eps[n].open ? "Kemmel" : "Bda"; return `<button class="ep" data-do="ep" data-v="${n}" ${ok ? "" : "disabled"}><i>${n + 1}</i><span><b>${ok ? esc(x.title) : "?"}</b><small>${ok ? "Tilifoun dyal " + esc(x.owner) : "Sali li 9bel mnno"}</small></span><em class="${st === "Salito" ? "ok" : ""}">${st}</em></button>`; }).join("")}</div>`
+};
+const who = t => S.fired.a2 && PEOPLE[t].n2 || PEOPLE[t].n;
+const cur = () => V[V.length - 1].split("/");
+function draw(keep) {
+  const [n, a] = cur(), v = $("#v"); if (n === "chats" || (n === "chat" && a === banTo)) $("#ban").classList.remove("on");
+  $("#ban").classList.toggle("dn", n !== "chat" && n !== "vault");
+  const y = v.scrollTop, low = y + v.clientHeight > v.scrollHeight - 120;
+  v.innerHTML = VIEW[n](a); $("#bar").style.visibility = n === "menu" ? "hidden" : ""; $("#ck").textContent = clock(); const p = power(); $("#bt").textContent = p + "%"; $("#bt").className = p < 15 ? "low" : "";
+  $("#bar").style.background = {lock: "#20465a", pin: "#20465a", home: "#20465a", end: "#000", menu: "#0c141b"}[n] || "";
+  document.title = "Tilifoun"; v.scrollTop = n === "chat" && (!keep || keep === "end" || low) ? 1e6 : keep ? y : 0;
+}
+const go = x => { V.push(x); code = tip = ""; playing++; draw(); }, see = k => { if (!S.seen[k]) { S.seen[k] = 1; S.n++; save(); } };
+
+/* live messages: a saved queue, so closing the app loses nothing */
+function fire(id) { if (S.fired[id]) return; S.fired[id] = 1; const e = EVENTS[id]; e.say.forEach(x => S.q.push({th: e.th, m: x})); S.q.push(e.opts ? {th: e.th, ask: id} : {th: e.th, next: e.next}); save(); pump(); }
+function check() {
+  if (!E || S.end || !S.open) return;
+  const has = k => k === "chats2" ? Object.keys(S.seen).filter(x => x.startsWith("c:")).length > 1 : k === "note" ? S.note : k === "vault" ? S.vault : S.seen[k];
+  for (const id in EVENTS) if (EVENTS[id].when && EVENTS[id].when.every(has)) fire(id);
+}
+function pump() { if (!E || V[0] === "menu" || busy || !S.q.length) return; busy = setTimeout(() => { busy = 0; const x = S.q.shift(); if (!x) return; const [n, a] = cur(), here = n === "chat" && a === x.th;
+    if (x.m) { (S.log[x.th] = S.log[x.th] || []).push([0, x.m, clock()]); S.n++; if (!here) { S.un[x.th] = (S.un[x.th] || 0) + 1; if (n !== "chats") banner(x.th, x.m); } ding(); }
+    if (x.ask) S.ask[x.th] = x.ask;
+    if (x.next) { if (x.next.startsWith("end:")) { S.end = x.next.slice(4); G.done[G.cur] = 1; S.q = []; save(); V = ["end"]; return draw(); } save(); fire(x.next); }
+    save(); if (here || n === "chats" || n === "home") draw(1); pump(); }, S.q[0].m ? 1500 : S.q[0].next && S.q[0].next.startsWith("end") ? 2600 : 250); }
+let bt; function banner(t, m) { const b = $("#ban"); banTo = t; b.innerHTML = `<b>${esc(who(t))}</b><span>${esc(m)}</span>`; b.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("on"), 5000); }
+
+function hint() {
+  if (Object.keys(S.seen).filter(x => x.startsWith("c:")).length < 2) return "Bda b Messages. 9rahom kamlin mn lowel.";
+  if (!S.note) return E.h.note; if (!S.vault) return E.h.vault;
+  if (!S.seen["p:" + E.vault.img] || !S.seen["v:" + E.vault.voice.id]) return "F l Coffre: 7ell t tswira kbira, w sme3 t tasjil.";
+  const a = Object.values(S.ask); return a.includes("a4") ? "Hna ma kaynch jawab ghalat. Khtar li bghiti." : a.includes("a3") ? E.h.why : E.h.who;
+}
+const DO = {
+  pin() { V = ["pin"]; code = tip = ""; draw(); }, tolock() { V = ["lock"]; draw(); },
+  forgot() { tip = E.pinTip; draw(); },
+  key(b) { if (code.length > 3) return; tick(); code += b.dataset.v; draw(1); if (code.length < 4) return;
+    const vault = cur()[0] === "vault", ok = code === (vault ? E.vault.code : E.pin);
+    setTimeout(() => { code = ""; if (ok) { ding(); tip = ""; if (vault) { S.vault = 1; draw(); } else { S.open = 1; V = ["home"]; draw(); } save(); }
+      else { no(); tip = vault ? E.vault.tip : "Ghalat. " + E.pinTip; draw(); $("#dots").classList.add("shake"); } }, 220); },
+  del() { code = code.slice(0, -1); draw(1); },
+  back() { code = tip = ""; playing++; if (V.length > 1) V.pop(); else V = ["home"]; draw(); check(); },
+  go(b) { go(b.dataset.v); },
+  chat(b) { openChat(b.dataset.v); },
+  photo(b) { see("p:" + b.dataset.v); go("photo/" + b.dataset.v); },
+  note(b) { go("note/" + b.dataset.v); if (b.dataset.v !== "lock") see("n:" + b.dataset.v); },
+  say(b) { const t = cur()[1], id = S.ask[t], o = EVENTS[id].opts[+b.dataset.v]; if (!o || S.q.some(x => x.th === t)) return; tick();
+    const L = S.log[t] = S.log[t] || []; if (o[0][0] !== "(") L.push([1, o[0], clock()]); delete S.ask[t]; if (o[2]) S.flag[o[2]] = 1; o[1].forEach(x => S.q.push({th: t, m: x}));
+    if (o[3] === "again") { S.wrong++; S.flag[id + b.dataset.v] = 1; S.q.push({th: t, ask: id}); } else if (o[3]) S.q.push({th: t, next: o[3]});
+    save(); draw("end"); pump(); },
+  play(b) { const v = [...VOICES, E.vault.voice].find(x => x.id === b.dataset.id), box = $("#l-" + v.id), me = ++playing, all = () => { see("v:" + v.id); check(); };
+    if (b.dataset.on) { delete b.dataset.on; box.innerHTML = v.lines.map(l => `<p>${esc(l)}</p>`).join(""); return all(); }
+    b.dataset.on = 1; box.innerHTML = ""; let i = 0;
+    const step = () => { if (me !== playing || !box.isConnected) return; if (i === v.lines.length) return void delete b.dataset.on; const p = document.createElement("p"); p.textContent = v.lines[i]; box.append(p); p.scrollIntoView({block: "nearest"}); babble(v.lines[i]); if (i === v.lines.length - 1) all(); setTimeout(step, 900 + v.lines[i++].length * 38); }; step(); },
+  hint() { tip = hint(); S.hints++; save(); draw(); }, mute() { G.mute = G.mute ? 0 : 1; save(); draw(); if (!G.mute) ding(); },
+  reset(b) { if (b.dataset.sure) { clearTimeout(busy); busy = 0; S = fresh(); save(); V = ["lock"]; draw(); } else { b.dataset.sure = 1; b.textContent = "Mt2ekked? Ghadi ytm7a kolchi"; } },
+  other() { S.end = ""; S.q = []; const e = EVENTS.a4, L = S.log[e.th]; S.ask[e.th] = "a4"; while (L.length && L[L.length - 1][1] !== e.say[e.say.length - 1]) L.pop(); save(); V = ["home", "chat/" + e.th]; draw(); },
+  menu() { save(); clearTimeout(busy); busy = 0; playing++; $("#ban").classList.remove("on"); V = ["menu"]; G.cur = -1; E = null; save(); draw(); },
+  ep(b) { save(); load(+b.dataset.v); save(); V = [S.end ? "end" : S.open ? "home" : "lock"]; draw(); pump(); check(); },
+  ban() { $("#ban").classList.remove("on"); V = ["home", "chats"]; openChat(banTo); }
+};
+function openChat(t) { const first = !S.seen["c:" + t]; S.un[t] = 0; see("c:" + t); save(); go("chat/" + t); if (first && CHATS[t]) $("#v").scrollTop = 0; check(); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-do]"); if (b) DO[b.dataset.do](b); });
+document.addEventListener("submit", e => { e.preventDefault(); const w = $("#pw").value.toLowerCase().trim(); if (E.pass.includes(w)) { S.note = 1; see("n:lock"); save(); tip = ""; ding(); draw(); check(); } else { no(); tip = E.passTip; draw(); $("#pw").focus(); } });
+document.addEventListener("keydown", e => { if (!$(".pad")) return; if (/^\d$/.test(e.key)) DO.key({dataset: {v: e.key}}); if (e.key === "Backspace") DO.del(); });
+if (EPS[G.cur]) { load(G.cur); V = [S.end ? "end" : S.open ? "home" : "lock"]; }
+draw(); pump(); check();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
